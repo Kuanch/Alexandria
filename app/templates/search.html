@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Search{% if query %}: {{ query }}{% endif %} - Knowledge Map{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Search</h1>
+</header>
+
+<form action="/search" method="get" class="search-form">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search knowledge base..." aria-label="Search">
+    <select name="mode" aria-label="Search mode">
+        <option value="hybrid" {% if mode == 'hybrid' %}selected{% endif %}>Smart (Hybrid)</option>
+        <option value="keyword" {% if mode == 'keyword' %}selected{% endif %}>Keyword Only</option>
+        <option value="semantic" {% if mode == 'semantic' %}selected{% endif %}>Semantic Only</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+{% if query %}
+<div style="margin-bottom: 1rem; color: var(--pico-muted-color);">
+    Found {{ total }} results for "<strong>{{ query }}</strong>" ({{ took_ms }}ms)
+</div>
+
+{% if results %}
+<div class="search-results">
+    {% for result in results %}
+    <div class="search-result">
+        <h4><a href="/article/{{ result.id }}">{{ result.title }}</a></h4>
+        <p class="article-meta">
+            <span class="tag">{{ result.category_name }}</span>
+            <span class="tag">{{ result.match_type }}</span>
+            <span>Score: {{ "%.2f"|format(result.score) }}</span>
+        </p>
+        {% if result.snippet %}
+        <p class="snippet">{{ result.snippet | safe }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% if total_pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="/search?q={{ query }}&mode={{ mode }}&page={{ page - 1 }}" role="button" class="secondary">← Previous</a>
+    {% endif %}
+
+    <span style="padding: 0.5rem 1rem;">Page {{ page }} of {{ total_pages }}</span>
+
+    {% if page < total_pages %}
+    <a href="/search?q={{ query }}&mode={{ mode }}&page={{ page + 1 }}" role="button" class="secondary">Next →</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<p>No results found. Try different keywords or search mode.</p>
+{% endif %}
+
+{% else %}
+<section>
+    <h3>Search Tips</h3>
+    <ul>
+        <li><strong>Hybrid</strong> (default): Combines keyword matching with semantic understanding</li>
+        <li><strong>Keyword</strong>: Exact word matching, good for specific terms</li>
+        <li><strong>Semantic</strong>: Finds related concepts even with different wording</li>
+    </ul>
+</section>
+
+<section>
+    <h3>Browse by Category</h3>
+    <div class="category-grid">
+        {% for cat in categories %}
+        <a href="/browse/{{ cat.slug }}" class="category-card">
+            <h4>{{ cat.name }}</h4>
+            <span class="count">{{ cat.count }} articles</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

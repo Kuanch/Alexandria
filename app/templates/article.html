@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{{ article.title }} - Knowledge Map</title>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111418",
+                        "surface-dark": "#283039",
+                        "text-secondary": "#9dabb9",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111418; }
+        ::-webkit-scrollbar-thumb { background: #283039; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b4652; }
+
+        /* Enhanced prose styling for article content */
+        .article-content {
+            line-height: 1.9;
+            font-size: 1rem;
+            color: #c5d0dc;
+        }
+
+        /* Headings */
+        .article-content h1 {
+            color: white;
+            font-weight: 800;
+            font-size: 1.75rem;
+            margin-top: 2em;
+            margin-bottom: 0.75em;
+            padding-bottom: 0.5em;
+            border-bottom: 2px solid #283039;
+        }
+        .article-content h2 {
+            color: white;
+            font-weight: 700;
+            font-size: 1.375rem;
+            margin-top: 1.75em;
+            margin-bottom: 0.6em;
+            padding-left: 0.75em;
+            border-left: 4px solid #137fec;
+        }
+        .article-content h3 {
+            color: #e8ecf0;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        .article-content h4 {
+            color: #d0d8e0;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 1.25em;
+            margin-bottom: 0.4em;
+        }
+
+        /* First heading should not have top margin */
+        .article-content > h1:first-child,
+        .article-content > h2:first-child,
+        .article-content > h3:first-child {
+            margin-top: 0;
+        }
+
+        /* Paragraphs */
+        .article-content p {
+            margin-bottom: 1.25em;
+            text-align: justify;
+            text-justify: inter-ideograph;
+        }
+
+        /* Bold text */
+        .article-content strong {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Italic text */
+        .article-content em {
+            color: #d8e0e8;
+            font-style: italic;
+        }
+
+        /* Lists */
+        .article-content ul, .article-content ol {
+            margin-bottom: 1.25em;
+            padding-left: 1.75em;
+        }
+        .article-content ul {
+            list-style-type: disc;
+        }
+        .article-content ol {
+            list-style-type: decimal;
+        }
+        .article-content li {
+            margin-bottom: 0.5em;
+            padding-left: 0.25em;
+        }
+        .article-content li::marker {
+            color: #137fec;
+        }
+
+        /* Nested lists */
+        .article-content li ul, .article-content li ol {
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+        }
+
+        /* Code */
+        .article-content code {
+            background: #1e2530;
+            color: #7dd3fc;
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+            font-size: 0.875em;
+            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+        }
+        .article-content pre {
+            background: #1a1f28;
+            padding: 1.25em;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 1.5em 0;
+            border: 1px solid #283039;
+        }
+        .article-content pre code {
+            background: none;
+            padding: 0;
+            color: #e0e8f0;
+            font-size: 0.875em;
+            line-height: 1.6;
+        }
+
+        /* Blockquotes */
+        .article-content blockquote {
+            border-left: 4px solid #137fec;
+            padding: 1em 1.25em;
+            margin: 1.5em 0;
+            background: rgba(19, 127, 236, 0.05);
+            border-radius: 0 8px 8px 0;
+            color: #b0bcc8;
+            font-style: italic;
+        }
+        .article-content blockquote p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Horizontal rule */
+        .article-content hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #283039 20%, #283039 80%, transparent);
+            margin: 2.5em 0;
+        }
+
+        /* Links */
+        .article-content a {
+            color: #137fec;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .article-content a:hover {
+            color: #3b9cff;
+            border-bottom-color: #3b9cff;
+        }
+
+        /* Tables */
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+            font-size: 0.9375rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .article-content th, .article-content td {
+            border: 1px solid #283039;
+            padding: 0.75em 1em;
+            text-align: left;
+        }
+        .article-content th {
+            background: #1e2530;
+            color: white;
+            font-weight: 600;
+        }
+        .article-content tr:nth-child(even) {
+            background: rgba(40, 48, 57, 0.3);
+        }
+
+        /* Line breaks - reduce excessive spacing */
+        .article-content br + br {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-white overflow-x-hidden">
+
+<!-- Top Navigation Bar -->
+<div class="w-full border-b border-solid border-[#283039] bg-background-dark sticky top-0 z-50">
+    <div class="flex items-center justify-between px-6 py-3 max-w-[960px] mx-auto w-full">
+        <div class="flex items-center gap-4 text-white">
+            <a href="/" class="flex items-center gap-4 hover:opacity-80 transition-opacity">
+                <div class="size-8 text-primary flex items-center justify-center">
+                    <svg class="w-full h-full" fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Knowledge Map</h2>
+            </a>
+        </div>
+        <div class="flex items-center gap-2">
+            {% if prev_article %}
+            <a href="/article/{{ prev_article }}" class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-surface-dark text-text-secondary hover:text-white transition-colors" title="Previous article">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </a>
+            {% endif %}
+            {% if next_article %}
+            <a href="/article/{{ next_article }}" class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-surface-dark text-text-secondary hover:text-white transition-colors" title="Next article">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="flex-1 flex justify-center py-8 px-4 sm:px-6">
+    <div class="flex flex-col max-w-[800px] w-full gap-6">
+
+        <!-- Article Header -->
+        <div class="flex flex-col gap-4 pb-6 border-b border-[#283039]">
+            <!-- Back link -->
+            <a href="/" class="flex items-center gap-1 text-text-secondary hover:text-primary transition-colors text-sm w-fit">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                <span>Back to search</span>
+            </a>
+
+            <!-- Title -->
+            <h1 class="text-white tracking-tight text-2xl md:text-3xl font-bold leading-tight">
+                {{ article.title }}
+            </h1>
+
+            <!-- Meta -->
+            <div class="flex items-center gap-3 flex-wrap">
+                {% set category_colors = {
+                    '01_programming': ('bg-blue-500/10', 'text-blue-400'),
+                    '02_economics_politics': ('bg-yellow-500/10', 'text-yellow-400'),
+                    '03_investment': ('bg-green-500/10', 'text-green-400'),
+                    '04_health': ('bg-red-500/10', 'text-red-400'),
+                    '05_science': ('bg-purple-500/10', 'text-purple-400'),
+                    '06_philosophy': ('bg-pink-500/10', 'text-pink-400'),
+                    '07_military': ('bg-orange-500/10', 'text-orange-400'),
+                    '08_general': ('bg-gray-500/10', 'text-gray-400'),
+                } %}
+                {% set colors = category_colors.get(article.category, ('bg-gray-500/10', 'text-gray-400')) %}
+                <a href="/browse/{{ article.category }}" class="{{ colors[0] }} {{ colors[1] }} px-3 py-1 rounded text-sm font-medium hover:opacity-80 transition-opacity">
+                    {{ article.category_name or article.category }}
+                </a>
+                <span class="text-text-secondary text-sm">ID: {{ article.id }}</span>
+                {% if article.word_count %}
+                <span class="text-text-secondary text-sm">{{ article.word_count }} words</span>
+                {% endif %}
+            </div>
+
+            <!-- Original Question -->
+            {% if article.original_question %}
+            <div class="bg-surface-dark rounded-xl p-4 border-l-4 border-primary">
+                <p class="text-text-secondary text-xs uppercase tracking-wider mb-1">Original Question</p>
+                <p class="text-white">{{ article.original_question }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Article Content -->
+        <div class="flex flex-col gap-8">
+            <!-- Explanation / Main Content -->
+            {% if article.explanation %}
+            <div class="article-content">
+                {{ article.explanation | markdown }}
+            </div>
+            {% endif %}
+
+            <!-- Source Info -->
+            {% if article.source_conversation %}
+            <div class="text-text-secondary text-sm">
+                <strong>Source:</strong> {{ article.source_conversation }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Related Articles -->
+        {% if related %}
+        <div class="flex flex-col gap-4 pt-6 border-t border-[#283039]">
+            <h2 class="text-white text-lg font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">hub</span>
+                Related Articles
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {% for rel in related %}
+                <a href="/article/{{ rel.id }}" class="group flex flex-col p-4 rounded-xl bg-surface-dark border border-transparent hover:border-primary/30 transition-all gap-2">
+                    <h3 class="text-white font-semibold group-hover:text-primary transition-colors line-clamp-2 text-sm">
+                        {{ rel.title }}
+                    </h3>
+                    <div class="flex items-center gap-2 text-xs text-text-secondary">
+                        <span>{{ rel.category_name or rel.category }}</span>
+                        {% if rel.connection_type %}
+                        <span>•</span>
+                        <span>{{ rel.connection_type }}</span>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Navigation -->
+        <div class="flex items-center justify-between pt-6 border-t border-[#283039]">
+            {% if prev_article %}
+            <a href="/article/{{ prev_article }}" class="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+                <span>Previous</span>
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+
+            <a href="/browse/{{ article.category }}" class="px-4 py-2 rounded-lg bg-surface-dark text-white hover:bg-[#323b46] transition-colors text-sm">
+                View Category
+            </a>
+
+            {% if next_article %}
+            <a href="/article/{{ next_article }}" class="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors">
+                <span>Next</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+            {% else %}
+            <span></span>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

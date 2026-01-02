@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Knowledge Map{% endblock %}</title>
+
+    <!-- Pico CSS for minimal styling -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <!-- HTMX for interactivity -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+    <style>
+        :root {
+            --pico-font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        nav {
+            background: var(--pico-card-background-color);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: var(--pico-border-radius);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav .brand {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .category-card {
+            padding: 1.5rem;
+            background: var(--pico-card-background-color);
+            border-radius: var(--pico-border-radius);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .category-card h3 {
+            margin: 0 0 0.5rem 0;
+        }
+
+        .category-card .count {
+            color: var(--pico-muted-color);
+            font-size: 0.9rem;
+        }
+
+        .article-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .article-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--pico-card-background-color);
+            border-radius: var(--pico-border-radius);
+        }
+
+        .article-item h4 {
+            margin: 0 0 0.5rem 0;
+        }
+
+        .article-item h4 a {
+            text-decoration: none;
+        }
+
+        .article-meta {
+            color: var(--pico-muted-color);
+            font-size: 0.85rem;
+        }
+
+        .article-content {
+            line-height: 1.8;
+            margin: 2rem 0;
+        }
+
+        .article-content p {
+            margin-bottom: 1rem;
+        }
+
+        .related-sidebar {
+            background: var(--pico-card-background-color);
+            padding: 1.5rem;
+            border-radius: var(--pico-border-radius);
+            margin-top: 2rem;
+        }
+
+        .related-sidebar h4 {
+            margin-top: 0;
+        }
+
+        .related-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .related-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--pico-muted-border-color);
+        }
+
+        .related-list li:last-child {
+            border-bottom: none;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-form input[type="search"] {
+            flex: 1;
+        }
+
+        .search-result {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--pico-card-background-color);
+            border-radius: var(--pico-border-radius);
+        }
+
+        .search-result mark {
+            background: #fef3cd;
+            padding: 0 0.2rem;
+        }
+
+        .search-result .snippet {
+            color: var(--pico-muted-color);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: var(--pico-muted-color);
+        }
+
+        .breadcrumb a {
+            color: inherit;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            background: var(--pico-secondary-background);
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <ul>
+                <li class="brand"><a href="/">Knowledge Map</a></li>
+                <li><a href="/">Home</a></li>
+                <li><a href="/search">Search</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer>
+            <hr>
+            <p style="text-align: center; color: var(--pico-muted-color);">
+                Knowledge Map - Personal Knowledge Base
+            </p>
+        </footer>
+    </div>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Knowledge Map - Home{% endblock %}
+
+{% block content %}
+<header>
+    <h1>Knowledge Map</h1>
+    <p>Personal knowledge base with {{ total_articles }} articles across {{ categories|length }} categories.</p>
+</header>
+
+<section>
+    <form action="/search" method="get" class="search-form">
+        <input type="search" name="q" placeholder="Search knowledge base..." aria-label="Search">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section>
+    <h2>Categories</h2>
+    <div class="category-grid">
+        {% for cat in categories %}
+        <a href="/browse/{{ cat.slug }}" class="category-card">
+            <h3>{{ cat.name }}</h3>
+            <span class="count">{{ cat.count }} articles</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

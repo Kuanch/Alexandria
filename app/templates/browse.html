@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category_name }} - Knowledge Map{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Home</a> / {{ category_name }}
+</div>
+
+<header>
+    <h1>{{ category_name }}</h1>
+    <p>{{ total }} articles in this category</p>
+</header>
+
+<ul class="article-list">
+    {% for article in articles %}
+    <li class="article-item">
+        <h4><a href="/article/{{ article.id }}">{{ article.title }}</a></h4>
+        <p class="article-meta">
+            <span class="tag">{{ article.category_name }}</span>
+            {% if article.confidence %}
+            <span class="tag">{{ article.confidence }}</span>
+            {% endif %}
+            {% if article.word_count %}
+            <span>{{ article.word_count }} words</span>
+            {% endif %}
+        </p>
+        {% if article.original_question %}
+        <p style="color: var(--pico-muted-color); font-size: 0.9rem;">
+            {{ article.original_question[:200] }}{% if article.original_question|length > 200 %}...{% endif %}
+        </p>
+        {% endif %}
+    </li>
+    {% else %}
+    <li class="article-item">
+        <p>No articles in this category yet.</p>
+    </li>
+    {% endfor %}
+</ul>
+
+{% if total_pages > 1 %}
+<div class="pagination">
+    {% if page > 1 %}
+    <a href="/browse/{{ category }}?page={{ page - 1 }}" role="button" class="secondary">← Previous</a>
+    {% endif %}
+
+    <span style="padding: 0.5rem 1rem;">Page {{ page }} of {{ total_pages }}</span>
+
+    {% if page < total_pages %}
+    <a href="/browse/{{ category }}?page={{ page + 1 }}" role="button" class="secondary">Next →</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

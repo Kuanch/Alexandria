@@ -1,0 +1,257 @@
+"""Search endpoints."""
+import time
+from typing import Optional, List
+from fastapi import APIRouter, Request, Query
+from fastapi.responses import HTMLResponse
+
+from ..config import settings
+from ..models.search import SearchResponse, SearchResult
+from ..services.database import Database
+from ..services.keyword_search import KeywordSearchService
+
+router = APIRouter(tags=["search"])
+db = Database()
+keyword_service = KeywordSearchService(db=db)
+
+# Lazy-loaded semantic service
+_semantic_service = None
+
+
+def get_semantic_service():
+    """Lazy-load semantic search service."""
+    global _semantic_service
+    if _semantic_service is None:
+        try:
+            from ..services.semantic_search import SemanticSearchService
+            _semantic_service = SemanticSearchService()
+        except Exception as e:
+            print(f"Could not load semantic search: {e}")
+    return _semantic_service
+
+
+@router.get("/search", response_class=HTMLResponse)
+async def search_page(
+    request: Request,
+    q: str = Query("", description="Search query"),
+    mode: str = Query("hybrid", description="Search mode: keyword, semantic, hybrid"),
+    categories: Optional[str] = Query(None, description="Comma-separated category slugs"),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(20, ge=1, le=100),
+):
+    """Search page with results."""
+    results = []
+    total = 0
+    took_ms = 0
+
+    if q.strip():
+        start_time = time.time()
+
+        category_list = categories.split(",") if categories else None
+        offset = (page - 1) * per_page
+
+        if mode == "keyword":
+            results = _keyword_search(q, category_list, per_page, offset)
+            total = keyword_service.get_count(q, category_list)
+        elif mode == "semantic":
+            results = _semantic_search(q, category_list, per_page)
+            total = len(results)
+        else:  # hybrid
+            results = _hybrid_search(q, category_list, per_page, offset)
+            total = keyword_service.get_count(q, category_list)
+
+        took_ms = (time.time() - start_time) * 1000
+
+    total_pages = (total + per_page - 1) // per_page if total > 0 else 0
+
+    return request.app.state.templates.TemplateResponse(
+        "search.html",
+        {
+            "request": request,
+            "query": q,
+            "mode": mode,
+            "results": results,
+            "total": total,
+            "took_ms": round(took_ms, 2),
+            "page": page,
+            "per_page": per_page,
+            "total_pages": total_pages,
+            "categories": request.app.state.categories,
+        }
+    )
+
+
+@router.get("/api/search")
+async def search_api(
+    q: str = Query(..., min_length=1, description="Search query"),
+    mode: str = Query("hybrid", description="Search mode"),
+    categories: Optional[str] = Query(None),
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+) -> SearchResponse:
+    """API endpoint for search."""
+    start_time = time.time()
+
+    category_list = categories.split(",") if categories else None
+
+    if mode == "keyword":
+        results = _keyword_search(q, category_list, limit, offset)
+        total = keyword_service.get_count(q, category_list)
+    elif mode == "semantic":
+        results = _semantic_search(q, category_list, limit)
+        total = len(results)
+    else:  # hybrid
+        results = _hybrid_search(q, category_list, limit, offset)
+        total = keyword_service.get_count(q, category_list)
+
+    took_ms = (time.time() - start_time) * 1000
+
+    return SearchResponse(
+        query=q,
+        mode=mode,
+        total=total,
+        results=[SearchResult(**r) for r in results],
+        took_ms=round(took_ms, 2),
+    )
+
+
+def _keyword_search(
+    query: str,
+    categories: Optional[List[str]],
+    limit: int,
+    offset: int,
+) -> List[dict]:
+    """Perform keyword search."""
+    results = keyword_service.search(query, categories, limit, offset)
+    return [_format_result(r, "keyword") for r in results]
+
+
+def _semantic_search(
+    query: str,
+    categories: Optional[List[str]],
+    limit: int,
+) -> List[dict]:
+    """Perform semantic search."""
+    semantic = get_semantic_service()
+    if not semantic:
+        return []
+
+    try:
+        results = semantic.search(query, limit, categories)
+        output = []
+        for r in results:
+            # Get full article data
+            article = db.get_article(r["id"])
+            if article:
+                article["score"] = r["score"]
+                article["snippet"] = _create_snippet(article.get("explanation", ""), query)
+                output.append(_format_result(article, "semantic"))
+        return output
+    except Exception as e:
+        print(f"Semantic search error: {e}")
+        return []
+
+
+def _hybrid_search(
+    query: str,
+    categories: Optional[List[str]],
+    limit: int,
+    offset: int,
+) -> List[dict]:
+    """Perform hybrid search combining keyword and semantic."""
+    # Get keyword results
+    keyword_results = keyword_service.search(query, categories, limit * 2, 0)
+
+    # Get semantic results
+    semantic = get_semantic_service()
+    semantic_results = []
+    if semantic:
+        try:
+            semantic_results = semantic.search(query, limit * 2, categories)
+        except Exception:
+            pass
+
+    # Merge results
+    scores = {}  # id -> {keyword_score, semantic_score}
+
+    for r in keyword_results:
+        scores[r["id"]] = {
+            "keyword": r.get("score", 0),
+            "semantic": 0,
+            "data": r,
+        }
+
+    for r in semantic_results:
+        if r["id"] in scores:
+            scores[r["id"]]["semantic"] = r.get("score", 0)
+        else:
+            article = db.get_article(r["id"])
+            if article:
+                article["score"] = r["score"]
+                article["snippet"] = _create_snippet(article.get("explanation", ""), query)
+                scores[r["id"]] = {
+                    "keyword": 0,
+                    "semantic": r.get("score", 0),
+                    "data": article,
+                }
+
+    # Calculate combined scores
+    results = []
+    for article_id, score_data in scores.items():
+        combined = (
+            score_data["keyword"] * settings.keyword_weight +
+            score_data["semantic"] * settings.semantic_weight
+        )
+        match_type = "both" if score_data["keyword"] > 0 and score_data["semantic"] > 0 else (
+            "keyword" if score_data["keyword"] > 0 else "semantic"
+        )
+
+        result = _format_result(score_data["data"], match_type)
+        result["score"] = combined
+        results.append(result)
+
+    # Sort by combined score and apply pagination
+    results.sort(key=lambda x: x["score"], reverse=True)
+    return results[offset:offset + limit]
+
+
+def _format_result(article: dict, match_type: str) -> dict:
+    """Format an article as a search result."""
+    return {
+        "id": article["id"],
+        "title": article.get("title", ""),
+        "category": article.get("category", ""),
+        "category_name": article.get("category_name", settings.domain_names.get(article.get("category", ""), "")),
+        "snippet": article.get("snippet", ""),
+        "score": article.get("score", 0),
+        "match_type": match_type,
+    }
+
+
+def _create_snippet(text: str, query: str, max_length: int = 200) -> str:
+    """Create a snippet from text, highlighting query terms."""
+    if not text:
+        return ""
+
+    # Find a relevant portion of the text
+    text_lower = text.lower()
+    query_lower = query.lower()
+
+    # Find first occurrence of any query term
+    best_pos = 0
+    for term in query_lower.split():
+        pos = text_lower.find(term)
+        if pos != -1:
+            best_pos = pos
+            break
+
+    # Extract snippet around the match
+    start = max(0, best_pos - 50)
+    end = min(len(text), best_pos + max_length)
+
+    snippet = text[start:end]
+    if start > 0:
+        snippet = "..." + snippet
+    if end < len(text):
+        snippet = snippet + "..."
+
+    return snippet
