@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(du:*)",
+      "Bash(python3:*)",
+      "Bash(*)",
+      "WebFetch(*)",
+      "Bash(wc:*)",
+      "Bash(done)",
+      "Bash(ls:*)",
+      "Bash(__NEW_LINE__ echo)",
+      "Bash(for dir in */)",
+      "Bash(echo:*)"
+    ]
+  }
+}
