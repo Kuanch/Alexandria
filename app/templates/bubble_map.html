@@ -1,0 +1,523 @@
+{% extends "base.html" %}
+
+{% block title %}Bubble Map - Knowledge Map{% endblock %}
+
+{% block extra_head %}
+<style>
+    .map-container {
+        display: flex;
+        height: calc(100vh - 200px);
+        min-height: 600px;
+        gap: 1rem;
+    }
+
+    #graph-container {
+        flex: 1;
+        background: var(--pico-card-background-color);
+        border-radius: var(--pico-border-radius);
+        overflow: hidden;
+        position: relative;
+    }
+
+    #graph-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    #detail-panel {
+        width: 400px;
+        background: var(--pico-card-background-color);
+        border-radius: var(--pico-border-radius);
+        padding: 1.5rem;
+        overflow-y: auto;
+        display: none;
+    }
+
+    #detail-panel.active {
+        display: block;
+    }
+
+    #detail-panel h3 {
+        margin-top: 0;
+        border-bottom: 1px solid var(--pico-muted-border-color);
+        padding-bottom: 0.5rem;
+    }
+
+    #detail-panel .meta {
+        color: var(--pico-muted-color);
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    #detail-panel .content {
+        line-height: 1.7;
+    }
+
+    #detail-panel .close-btn {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--pico-muted-color);
+    }
+
+    .controls {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .controls label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+    }
+
+    .controls select, .controls input {
+        margin: 0;
+        padding: 0.5rem;
+    }
+
+    .legend {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .legend-circle {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+    }
+
+    .legend-line {
+        width: 30px;
+        height: 2px;
+    }
+
+    /* Node styles */
+    .node-conversation {
+        fill: #4a90d9;
+        stroke: #2e5d8c;
+        stroke-width: 2px;
+        cursor: pointer;
+    }
+
+    .node-article {
+        fill: #6cc644;
+        stroke: #4a8c31;
+        stroke-width: 1.5px;
+        cursor: pointer;
+    }
+
+    .node:hover {
+        stroke-width: 3px;
+        filter: brightness(1.1);
+    }
+
+    .node-label {
+        font-size: 10px;
+        pointer-events: none;
+        fill: var(--pico-color);
+    }
+
+    .link-parent-child {
+        stroke: #888;
+        stroke-opacity: 0.6;
+        stroke-width: 2px;
+    }
+
+    .link-similarity {
+        stroke: #e67e22;
+        stroke-opacity: 0.4;
+        stroke-width: 1.5px;
+        stroke-dasharray: 4,2;
+    }
+
+    .tooltip {
+        position: absolute;
+        padding: 0.5rem 0.75rem;
+        background: rgba(0, 0, 0, 0.85);
+        color: white;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        pointer-events: none;
+        z-index: 1000;
+        max-width: 300px;
+    }
+
+    .stats-bar {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 1rem;
+        color: var(--pico-muted-color);
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+        .map-container {
+            flex-direction: column;
+            height: auto;
+        }
+
+        #detail-panel {
+            width: 100%;
+            max-height: 400px;
+        }
+
+        #graph-container {
+            height: 500px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Bubble Map</h1>
+<p>Explore conversations and their articles visually. Click a bubble to view its content.</p>
+
+<div class="controls">
+    <label>
+        Category:
+        <select id="category-filter">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.slug }}">{{ cat.name }} ({{ cat.count }})</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>
+        Top Conversations:
+        <input type="number" id="top-n" value="{{ top_n_conversations }}" min="5" max="100" style="width: 80px;">
+    </label>
+    <label>
+        Similarity Threshold:
+        <input type="range" id="threshold" min="0.5" max="0.95" step="0.05" value="{{ similarity_threshold }}" style="width: 150px;">
+        <span id="threshold-value">{{ similarity_threshold }}</span>
+    </label>
+    <button id="refresh-btn" class="secondary">Refresh Map</button>
+</div>
+
+<div class="legend">
+    <div class="legend-item">
+        <div class="legend-circle" style="background: #4a90d9;"></div>
+        <span>Conversation</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-circle" style="background: #6cc644;"></div>
+        <span>Article</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-line" style="background: #888;"></div>
+        <span>Parent-Child</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-line" style="background: #e67e22; border-style: dashed;"></div>
+        <span>Similar Content</span>
+    </div>
+</div>
+
+<div class="stats-bar" id="stats-bar">
+    Loading...
+</div>
+
+<div class="map-container">
+    <div id="graph-container">
+        <svg id="graph-svg"></svg>
+        <div class="tooltip" id="tooltip" style="display: none;"></div>
+    </div>
+    <div id="detail-panel">
+        <button class="close-btn" id="close-panel">&times;</button>
+        <div id="panel-content"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+// Global state
+let simulation = null;
+let currentData = null;
+
+// DOM elements
+const svg = d3.select("#graph-svg");
+const container = document.getElementById("graph-container");
+const tooltip = document.getElementById("tooltip");
+const detailPanel = document.getElementById("detail-panel");
+const panelContent = document.getElementById("panel-content");
+const statsBar = document.getElementById("stats-bar");
+
+// Controls
+const categoryFilter = document.getElementById("category-filter");
+const topNInput = document.getElementById("top-n");
+const thresholdInput = document.getElementById("threshold");
+const thresholdValue = document.getElementById("threshold-value");
+const refreshBtn = document.getElementById("refresh-btn");
+const closePanel = document.getElementById("close-panel");
+
+// Update threshold display
+thresholdInput.addEventListener("input", () => {
+    thresholdValue.textContent = thresholdInput.value;
+});
+
+// Close panel
+closePanel.addEventListener("click", () => {
+    detailPanel.classList.remove("active");
+});
+
+// Refresh map
+refreshBtn.addEventListener("click", loadMapData);
+
+// Initial load
+loadMapData();
+
+async function loadMapData() {
+    const category = categoryFilter.value;
+    const topN = topNInput.value;
+    const threshold = thresholdInput.value;
+
+    let url = `/api/map/data?top_n=${topN}&threshold=${threshold}`;
+    if (category) {
+        url += `&category=${category}`;
+    }
+
+    statsBar.textContent = "Loading...";
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+        currentData = data;
+        renderGraph(data);
+        updateStats(data.stats);
+    } catch (error) {
+        console.error("Error loading map data:", error);
+        statsBar.textContent = "Error loading data";
+    }
+}
+
+function updateStats(stats) {
+    statsBar.innerHTML = `
+        <span>Conversations: <strong>${stats.total_conversations}</strong></span>
+        <span>Articles: <strong>${stats.total_articles}</strong></span>
+        <span>Connections: <strong>${stats.total_links}</strong></span>
+        <span>Threshold: <strong>${stats.similarity_threshold}</strong></span>
+    `;
+}
+
+function renderGraph(data) {
+    // Clear existing
+    svg.selectAll("*").remove();
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    // Create zoom behavior
+    const zoom = d3.zoom()
+        .scaleExtent([0.1, 4])
+        .on("zoom", (event) => {
+            g.attr("transform", event.transform);
+        });
+
+    svg.call(zoom);
+
+    // Create container group for zoom
+    const g = svg.append("g");
+
+    // Create links
+    const link = g.append("g")
+        .selectAll("line")
+        .data(data.links)
+        .join("line")
+        .attr("class", d => `link-${d.type}`)
+        .attr("stroke-width", d => d.type === "similarity" ? d.strength * 3 : 2);
+
+    // Create nodes
+    const node = g.append("g")
+        .selectAll("circle")
+        .data(data.nodes)
+        .join("circle")
+        .attr("class", d => `node node-${d.type}`)
+        .attr("r", d => d.size)
+        .on("mouseover", showTooltip)
+        .on("mouseout", hideTooltip)
+        .on("click", handleNodeClick)
+        .call(d3.drag()
+            .on("start", dragstarted)
+            .on("drag", dragged)
+            .on("end", dragended));
+
+    // Create labels for conversation nodes
+    const labels = g.append("g")
+        .selectAll("text")
+        .data(data.nodes.filter(d => d.type === "conversation"))
+        .join("text")
+        .attr("class", "node-label")
+        .attr("text-anchor", "middle")
+        .attr("dy", d => d.size + 12)
+        .text(d => d.title.length > 20 ? d.title.substring(0, 20) + "..." : d.title);
+
+    // Setup simulation
+    simulation = d3.forceSimulation(data.nodes)
+        .force("link", d3.forceLink(data.links)
+            .id(d => d.id)
+            .distance(d => d.type === "parent-child" ? 60 : 150)
+            .strength(d => d.type === "parent-child" ? 0.8 : 0.1))
+        .force("charge", d3.forceManyBody()
+            .strength(d => d.type === "conversation" ? -300 : -50))
+        .force("center", d3.forceCenter(width / 2, height / 2))
+        .force("collision", d3.forceCollide().radius(d => d.size + 5))
+        .on("tick", () => {
+            link
+                .attr("x1", d => d.source.x)
+                .attr("y1", d => d.source.y)
+                .attr("x2", d => d.target.x)
+                .attr("y2", d => d.target.y);
+
+            node
+                .attr("cx", d => d.x)
+                .attr("cy", d => d.y);
+
+            labels
+                .attr("x", d => d.x)
+                .attr("y", d => d.y);
+        });
+}
+
+function showTooltip(event, d) {
+    let content = `<strong>${d.title}</strong><br>`;
+    if (d.type === "conversation") {
+        content += `Articles: ${d.article_count}`;
+    } else {
+        content += `Category: ${d.category_name}<br>Words: ${d.word_count}`;
+    }
+
+    tooltip.innerHTML = content;
+    tooltip.style.display = "block";
+    tooltip.style.left = (event.pageX - container.offsetLeft + 10) + "px";
+    tooltip.style.top = (event.pageY - container.offsetTop - 40) + "px";
+}
+
+function hideTooltip() {
+    tooltip.style.display = "none";
+}
+
+async function handleNodeClick(event, d) {
+    hideTooltip();
+
+    if (d.type === "conversation") {
+        await loadConversationDetail(d.id);
+    } else {
+        await loadArticleDetail(d.id);
+    }
+}
+
+async function loadArticleDetail(articleId) {
+    try {
+        const response = await fetch(`/api/map/article/${articleId}`);
+        const article = await response.json();
+
+        if (article.error) {
+            panelContent.innerHTML = `<p>Error: ${article.error}</p>`;
+        } else {
+            panelContent.innerHTML = `
+                <h3>${article.title}</h3>
+                <div class="meta">
+                    <span class="tag">${article.category_name}</span>
+                    <span>${article.word_count} words</span>
+                    ${article.source_conversation ? `<br>From: ${article.source_conversation}` : ""}
+                </div>
+                ${article.original_question ? `<p><strong>Question:</strong> ${article.original_question}</p>` : ""}
+                <div class="content">${formatMarkdown(article.explanation)}</div>
+                <p><a href="/article/${article.id}">View full article</a></p>
+            `;
+        }
+
+        detailPanel.classList.add("active");
+    } catch (error) {
+        console.error("Error loading article:", error);
+    }
+}
+
+async function loadConversationDetail(conversationId) {
+    try {
+        const response = await fetch(`/api/map/conversation/${conversationId}`);
+        const conv = await response.json();
+
+        if (conv.error) {
+            panelContent.innerHTML = `<p>Error: ${conv.error}</p>`;
+        } else {
+            let articlesHtml = conv.articles.map(a => `
+                <li>
+                    <a href="#" onclick="loadArticleDetail('${a.id}'); return false;">
+                        ${a.title.length > 60 ? a.title.substring(0, 60) + "..." : a.title}
+                    </a>
+                    <span class="tag">${a.category_name}</span>
+                </li>
+            `).join("");
+
+            panelContent.innerHTML = `
+                <h3>${conv.title}</h3>
+                <div class="meta">
+                    Conversation with ${conv.article_count} articles
+                </div>
+                <h4>Articles in this conversation:</h4>
+                <ul class="article-list">
+                    ${articlesHtml}
+                </ul>
+            `;
+        }
+
+        detailPanel.classList.add("active");
+    } catch (error) {
+        console.error("Error loading conversation:", error);
+    }
+}
+
+function formatMarkdown(text) {
+    if (!text) return "";
+    // Simple markdown-like formatting
+    return text
+        .replace(/\n\n/g, "</p><p>")
+        .replace(/\n/g, "<br>")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`(.+?)`/g, "<code>$1</code>");
+}
+
+// Drag functions
+function dragstarted(event) {
+    if (!event.active) simulation.alphaTarget(0.3).restart();
+    event.subject.fx = event.subject.x;
+    event.subject.fy = event.subject.y;
+}
+
+function dragged(event) {
+    event.subject.fx = event.x;
+    event.subject.fy = event.y;
+}
+
+function dragended(event) {
+    if (!event.active) simulation.alphaTarget(0);
+    event.subject.fx = null;
+    event.subject.fy = null;
+}
+
+// Make loadArticleDetail available globally for onclick
+window.loadArticleDetail = loadArticleDetail;
+</script>
+{% endblock %}

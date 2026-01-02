@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from .config import settings
-from .routers import browse_router, search_router, article_router
+from .routers import browse_router, search_router, article_router, bubble_map_router
 from .services.database import Database
 from .services.indexer import Indexer
 
@@ -99,6 +99,7 @@ app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
 app.include_router(browse_router)
 app.include_router(search_router)
 app.include_router(article_router)
+app.include_router(bubble_map_router)
 
 
 @app.get("/health")

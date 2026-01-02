@@ -1,0 +1,27 @@
+# Knowledge Map Parameters
+# This file is loaded on app startup
+
+# Bubble Map Configuration
+bubble_map:
+  # Minimum similarity threshold for showing connections between articles
+  similarity_threshold: 0.7
+
+  # Maximum number of conversations to show in the initial map view
+  top_n_conversations: 20
+
+  # Maximum connections to show per article (to avoid clutter)
+  max_connections_per_article: 5
+
+# Search Configuration
+search:
+  # Hybrid search weights
+  semantic_weight: 0.6
+  keyword_weight: 0.4
+
+  # Default results limit
+  default_limit: 20
+
+# Related Articles
+related:
+  # Number of related articles to show
+  count: 5

@@ -68,7 +68,9 @@ class Indexer:
 
         # Handle source_conversation - could be string or dict
         source_conv = item.get("source_conversation")
+        conversation_id = None
         if isinstance(source_conv, dict):
+            conversation_id = source_conv.get("conversation_id")
             source_conv = source_conv.get("title", "")
         elif not isinstance(source_conv, str):
             source_conv = None
@@ -85,6 +87,7 @@ class Indexer:
             "explanation": explanation,
             "confidence": confidence,
             "source_conversation": source_conv,
+            "conversation_id": conversation_id,
             "category": category,
             "category_name": category_name,
             "file_path": item.get("file_path"),

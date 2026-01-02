@@ -28,6 +28,7 @@ class Database:
                     explanation TEXT NOT NULL,
                     confidence TEXT,
                     source_conversation TEXT,
+                    conversation_id TEXT,
                     category TEXT NOT NULL,
                     category_name TEXT NOT NULL,
                     topic_id TEXT,
@@ -36,6 +37,12 @@ class Database:
                     created_at TEXT DEFAULT CURRENT_TIMESTAMP
                 )
             """)
+
+            # Add conversation_id column if it doesn't exist (migration)
+            try:
+                conn.execute("ALTER TABLE articles ADD COLUMN conversation_id TEXT")
+            except sqlite3.OperationalError:
+                pass  # Column already exists
 
             # Topics table for clustering related articles
             conn.execute("""
@@ -110,6 +117,7 @@ class Database:
             # Indexes
             conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(category)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_topic ON articles(topic_id)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_conversation ON articles(conversation_id)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_connections_source ON article_connections(source_id, score DESC)")
 
             conn.commit()
@@ -130,8 +138,8 @@ class Database:
             conn.execute("""
                 INSERT OR REPLACE INTO articles
                 (id, title, original_question, explanation, confidence,
-                 source_conversation, category, category_name, file_path, word_count)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 source_conversation, conversation_id, category, category_name, file_path, word_count)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 article["id"],
                 article["title"],
@@ -139,6 +147,7 @@ class Database:
                 article["explanation"],
                 article.get("confidence"),
                 article.get("source_conversation"),
+                article.get("conversation_id"),
                 article["category"],
                 article["category_name"],
                 article.get("file_path"),
