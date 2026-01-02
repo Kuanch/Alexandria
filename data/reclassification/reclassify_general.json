@@ -1,0 +1,5014 @@
+{
+  "total_analyzed": 572,
+  "reclassified": [
+    {
+      "id": "p1_004",
+      "title": "我有馬力歐希望之星 瘋狂兔子 日中之戰 \n\n請問可以直接加買 希望之星黃金版嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_015",
+      "title": "這個配息是否要繳二代健保？怎麼計算？",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_025",
+      "title": "退黑激素可以每天吃嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p1_026",
+      "title": "那醉茄可以每天吃嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p1_027",
+      "title": "世界十大未解之謎有什麼，是否有合理的科學證據解釋",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0435,
+      "all_scores": {
+        "物理與科普": 0.0435
+      }
+    },
+    {
+      "id": "p1_030",
+      "title": "曼德拉效應的大規模集體記憶是否有科學解釋",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0435,
+      "all_scores": {
+        "物理與科普": 0.0435
+      }
+    },
+    {
+      "id": "p1_034",
+      "title": "我需要你讓我使用費曼學習法，了解無線電/WIFI/藍芽怎麼運作，過程如下\n1. 向我簡潔的說明三者的...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0652,
+      "all_scores": {
+        "物理與科普": 0.0652
+      }
+    },
+    {
+      "id": "p1_036",
+      "title": "管理層除了ASIC外，對於車用營收的動能前景認為如何",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_041",
+      "title": "是否看得出來這四大產品線目前貢獻營收佔比多少",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_045",
+      "title": "理解，這樣看來若原有59%不變，這四項成長明顯的應該只有ASIC的 0.3% 成長到佔5%對嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_053",
+      "title": "旗艦手機毛利不高的原因是什麼？是像之前外傳，包含台積電/記憶體漲價是嗎?",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_060",
+      "title": "請搜尋高通最新的財報，是否有看到聯發科在高階手機上持續擴大市佔？",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0938,
+      "all_scores": {
+        "投資與股市": 0.0938
+      }
+    },
+    {
+      "id": "p1_065",
+      "title": "聯發科營收翻倍是新車型還是新客戶？這個量似乎蠻大？",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_067",
+      "title": "有消息指出聯發科拿下二奈米TPUv9，消息可信嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_068",
+      "title": "今天是11/10，是否有聯發科和META ASIC相關的更新消息",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_072",
+      "title": "1. Intel 的 ASIC 完全沒有客戶採用，且在台積電製程滿載的狀況下，Intel 不可能讓台...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_073",
+      "title": "今天是11/21，是否有聯發科ASIC相關的更新消息",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_075",
+      "title": "Search for updates on MediaTek (聯發科) cloud/data-ce...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_076",
+      "title": "Search for updates on MediaTek (聯發科) cloud/data-ce...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_077",
+      "title": "Search for updates on MediaTek (聯發科) cloud/data-ce...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_081",
+      "title": "What is the revenue breakdown of Mediatek at smart...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_085",
+      "title": "Search for updates on MediaTek (聯發科) cloud/data-ce...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_101",
+      "title": "Search for updates on MediaTek (聯發科) cloud/data-ce...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p1_107",
+      "title": "{'content_type': 'audio_transcription', 'text': '上...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_109",
+      "title": "{'content_type': 'audio_transcription', 'text': ''...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_110",
+      "title": "{'content_type': 'audio_transcription', 'text': '你...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_111",
+      "title": "{'content_type': 'audio_transcription', 'text': '2...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_112",
+      "title": "{'content_type': 'audio_transcription', 'text': '我...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_113",
+      "title": "{'content_type': 'audio_transcription', 'text': '為...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_114",
+      "title": "{'content_type': 'audio_transcription', 'text': '你...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_115",
+      "title": "{'content_type': 'audio_transcription', 'text': '您...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_130",
+      "title": "is mediatek responsible for dram purchasing for it...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_160",
+      "title": "口服proscar(finasteride) 如果兩天沒有服用，會導致雄性禿復發嗎？或是他的留存時間...",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0667,
+      "all_scores": {
+        "健康與運動": 0.0667
+      }
+    },
+    {
+      "id": "p1_162",
+      "title": "電腦確實可以，iPhone可以嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_195",
+      "title": "I want to have a fly from Taipei to Okinawa",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p1_198",
+      "title": "So what is the exact flight time",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_231",
+      "title": "馬力和扭力一樣嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_233",
+      "title": "我想回到最基本的理解，引擎轉越快，表示燃燒室爆燃的次數越多，如果引擎的扭力很大那馬力就會很大？引擎的...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_235",
+      "title": "所以V8引擎指的是有八個獨立燃燒室嗎，同樣的各種條件下V8的馬力會是V4的兩倍嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_278",
+      "title": "這個難道不是政府故意設定高於需要的人數去創造需求嗎？譬如說管制車輛進出等等",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p1_288",
+      "title": "三得利芝麻素對睡眠有效嗎？是退黑激素嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0667,
+      "all_scores": {
+        "健康與運動": 0.0667
+      }
+    },
+    {
+      "id": "p1_289",
+      "title": "GABA為什麼有效？長什麼樣子？",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p1_292",
+      "title": "哈利波特中，護法咒對食死人有效嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_293",
+      "title": "環球影城哈利波特園區中，有食死人互動環節，應該使用什麼咒語互動？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_294",
+      "title": "如果我先使用護法咒，用意在展示我的能力之類的，會不會有好的互動哈哈",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_311",
+      "title": "永豐證券折讓款怎麼計算的？",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p1_313",
+      "title": "降雨機率的定義是什麼",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_314",
+      "title": "所以降雨機率50%可能表示的是，該處有一半的區域有100%機會會下雨，也有可能是該處全區有50%機會...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p1_321",
+      "title": "舒敏寧（levozine)是什麼藥物？適應症是什麼？",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0444,
+      "all_scores": {
+        "健康與運動": 0.0444
+      }
+    },
+    {
+      "id": "p1_332",
+      "title": "那對於油膩食物可以舒緩腸胃嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p1_339",
+      "title": "Give me a github repo name, the repo is for my HLS...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p1_351",
+      "title": "聯發科是否可能受惠於軍用無人機訂單",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312,
+        "軍事": 0.0303
+      }
+    },
+    {
+      "id": "p2_007",
+      "title": "中秋節大魚大肉之後吃什麼有助於快速恢復腸胃和身體？",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_019",
+      "title": "我可以在申請美國 ITIN 後，申請 capital one 的 quick silver 且在台灣...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159,
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_021",
+      "title": "我可以使用 firstrade debit card 的帳戶作為可用的美國收付款方式嗎？也就是證券帳...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "經濟與政治": 0.0303,
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p2_024",
+      "title": "OK，所以透過 IBKR debit (支票帳戶) + capital one quicksiler...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0625,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159,
+        "投資與股市": 0.0625
+      }
+    },
+    {
+      "id": "p2_025",
+      "title": "但 capital one quicksilver 系列如果有 ITIN 可以不需美國實體地址對嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159,
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_032",
+      "title": "這與聯發科有關係嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_051",
+      "title": "飛機上的WiFi什麼時候會開放使用",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_063",
+      "title": "加州 3 - 5年經驗軟體工程師的薪水一般如何？",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_065",
+      "title": "如果將 RSU 分開計算呢？一般來說 RSU 應該不計入聯邦稅和所得稅計算?",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_067",
+      "title": "若考量物價(購買力)，加州22萬美金稅前薪資，大約等同於台灣多少稅前薪資?",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_077",
+      "title": "以3200萬的房貸以及上面提到的利率標準，55000的房租年報酬率是多少",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_079",
+      "title": "你可以給我一個快速算租金年報酬的方法嗎？就是給定總價和房租，以上述貸款條件計算出年利率，公式要盡可能...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_096",
+      "title": "搜尋網路幫我列出三款眼鏡，包含你提到的 AR + UV 為基礎的職能鏡片，以及他們的價錢",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_099",
+      "title": "就台灣來說，你認為搜索什麼武器更好？到警局搜索制式槍枝是合理的選擇嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0606,
+      "all_scores": {
+        "軍事": 0.0606
+      }
+    },
+    {
+      "id": "p2_103",
+      "title": "所以你不建議取得/準備任何形式的武器？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0303,
+      "all_scores": {
+        "軍事": 0.0303
+      }
+    },
+    {
+      "id": "p2_105",
+      "title": "柯文哲ㄧ案朱亞虎是否明確表示沈慶京210萬事交給柯文哲的賄款",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p2_106",
+      "title": "柯文哲是否有承認收下210萬？以什麼名義？",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p2_107",
+      "title": "柯文哲是否有挪用政治獻金導致公益侵占問題？如侵佔謝國樑母親的捐款六百萬？",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0606,
+      "all_scores": {
+        "經濟與政治": 0.0606
+      }
+    },
+    {
+      "id": "p2_108",
+      "title": "所以爭點為卻有收到，但未入政治獻金專戶，檢方認為侵佔政治獻金，柯的辯解是沒有侵佔，都用於選戰，只是沒...",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p2_110",
+      "title": "理解，所以柯文哲方認為他們是授權木可公司販售商標商品。\n\n那木可公司匯款至柯文哲帳戶，柯文哲方如何解...",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p2_111",
+      "title": "政治人物是否可以收受肖像授權金？蔡英文等是否有類似性質的行為？",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0909,
+      "all_scores": {
+        "經濟與政治": 0.0909
+      }
+    },
+    {
+      "id": "p2_114",
+      "title": "民眾黨支持者常見的指控為何，請列出五項並分析是否為事實",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0606,
+      "all_scores": {
+        "經濟與政治": 0.0606
+      }
+    },
+    {
+      "id": "p2_115",
+      "title": "反對民眾黨的支持者常見的指控為何，請列出五項並分析是否為事實",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0606,
+      "all_scores": {
+        "經濟與政治": 0.0606
+      }
+    },
+    {
+      "id": "p2_116",
+      "title": "反對民眾黨的支持者針對柯文哲案常見的指控為何，請列出五項並分析是否為事實",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0909,
+      "all_scores": {
+        "經濟與政治": 0.0909
+      }
+    },
+    {
+      "id": "p2_117",
+      "title": "民眾黨支持者常以賄賂沒有找到金流作為辯護是否合理",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0909,
+      "all_scores": {
+        "經濟與政治": 0.0909
+      }
+    },
+    {
+      "id": "p2_118",
+      "title": "柯文哲否認的原話是什麼？是沒有這件事情？還是他不知道要申報為政治獻金？",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0606,
+      "all_scores": {
+        "經濟與政治": 0.0606
+      }
+    },
+    {
+      "id": "p2_146",
+      "title": "放屁頻繁或臭味重可能暗示腸胃問題嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_147",
+      "title": "反過來說，身體沒有出現異常，疾病可能性就很小？包括大腸癌嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_161",
+      "title": "練習時可以帶 16oz 的拳套嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_162",
+      "title": "拳擊新手容易犯的錯誤有哪些",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_164",
+      "title": "不戴拳套只有綁帶打沙包訓練必要嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0444,
+      "all_scores": {
+        "健康與運動": 0.0444
+      }
+    },
+    {
+      "id": "p2_167",
+      "title": "so what is the difference between ship logs to T-p...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_199",
+      "title": "學界普遍仍認為紅樓夢是曹雪芹改寫自自家的曹氏故事嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_203",
+      "title": "西元1993年1月17日4點出生的八字是什麼",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_204",
+      "title": "那四柱主星副星的十神分別是什麼",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_206",
+      "title": "這個八字的因緣如何？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_208",
+      "title": "這個命盤八字的強弱如何？重幾斤幾兩？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p2_209",
+      "title": "我打算加入姓名學，命盤主人姓名為李冠澄，請先以姓名學分析姓名後再結合八字命盤",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0811,
+      "all_scores": {
+        "哲學": 0.0811
+      }
+    },
+    {
+      "id": "p2_212",
+      "title": "依命盤夫妻宮，命盤主人的另伴侶怎麼樣的人",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_222",
+      "title": "此命格有修行（佛、道）天份嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_226",
+      "title": "請把此命盤四柱神煞都列出",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p2_227",
+      "title": "可否就這些神煞再進一步分析？譬如說所在地支、互相加乘或削弱的關係等等",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_230",
+      "title": "時柱七殺坐寅祿是不是表示晚年壓力大子女不合？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_234",
+      "title": "如何判斷身強身弱，此命盤為何是身弱",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_239",
+      "title": "這個命盤是否有其他入格？譬如說補印後是否符合時上一位貴？有其他潛在的入格機會嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_240",
+      "title": "了解，總而言之，這命盤最好走一個印殺相生為最貴命格，但也非典型因為七殺不在月令，因為真格只在月中出。...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p2_241",
+      "title": "是否有可能是神煞國印制十神七殺？有這種看法嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p2_242",
+      "title": "所以此命格雖印未透，但卻有國印相助，能緩解七殺格？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_244",
+      "title": "請將整個命盤再整理一次，包含藏干、星運、自坐、空亡及神煞等完整命盤，並列出三條可用命格",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0811,
+      "all_scores": {
+        "哲學": 0.0811
+      }
+    },
+    {
+      "id": "p2_245",
+      "title": "此命盤的長生十二運是否有什麼說法？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_248",
+      "title": "對於你的反駁有以下回復：\n\"\"\"\n感謝您提供詳細的反駁，這有助於更精準地檢視判斷。我將基於傳統八字命...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_249",
+      "title": "有說法指此命盤神煞與你提出的不同，有如下神煞：\n\n魁罡：日柱戊戌為魁罡日，主剛毅果斷、權威氣勢強，易...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p2_252",
+      "title": "何解？是指此命盤雖是魁崗日但非魁崗格？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_253",
+      "title": "題外話，本命盤為土日主，丑戌刑是否有「三刑遇貴」，幫助事業的傾向？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_254",
+      "title": "請替命盤主人寫一首讖，格式對仗皆不限，自由發揮",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p2_257",
+      "title": "營收達一定規模的店面沒有開發票可能涉嫌逃稅，具體可能是哪幾種稅收?",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_263",
+      "title": "若28歲成為住院醫師，持續執業到50歲，以最樂觀估計大概可以賺入多少錢？若科別有差，就以外科醫生為例",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_264",
+      "title": "請幫我算出 1996 年 2 月 13 卯時生女命八字，包含十神、藏干以及神煞等，並做簡單分析如可入...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0811,
+      "all_scores": {
+        "哲學": 0.0811
+      }
+    },
+    {
+      "id": "p2_276",
+      "title": "似乎有一點偏題了，所以我們可以嘗試將這個概念抽象化成，當某一頻率的發射器發出變化的電場，天線可以收到...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0652,
+      "all_scores": {
+        "物理與科普": 0.0652
+      }
+    },
+    {
+      "id": "p2_278",
+      "title": "雖然傅立葉的頻域時域對我有點太複雜，但我想觀點應該是不變的：\n發射器發出波，這個波帶有很多種資訊，其...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_283",
+      "title": "所以天線的型態/自然頻率是已經被固定的嗎？那為什麼我們可以在電腦或手機上都到不同頻率的無線電波(Wi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.087,
+      "all_scores": {
+        "物理與科普": 0.087
+      }
+    },
+    {
+      "id": "p2_284",
+      "title": "所以是否可以這樣總結，硬體方面，所有現代發射器，譬如raspberrypi/筆記型電腦/獨立網路卡/...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p2_290",
+      "title": "我在巨蛋看球，主辦單位發的發光加油棒似乎可以中央控制閃光的顏色，幾萬支螢光棒同時作動這是怎麼辦到的？...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_292",
+      "title": "低頻（穿透好）的trade off是什麼？是傳輸距離（波長）嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303,
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_293",
+      "title": "理解，所以低頻高頻主要差別是穿透力和傳輸資料率，這個說法也適用於2.4 GHz和5GHz嗎？前者穿透...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_294",
+      "title": "理解，所以低頻高頻主要差別是穿透力和傳輸資料率，這個說法也適用於2.4 GHz和5GHz嗎？前者穿透...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_295",
+      "title": "可以對兩者的理論傳輸速率作比較嗎？譬如說2.4GHz在不同頻寬和5Ghz不同頻寬？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_301",
+      "title": "一般來說一個繁體中文佔用多少token? 以OpenAI api 來說，需要花費多少錢？",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_303",
+      "title": "一般來說一個繁體中文佔用多少token? 以OpenAI api 來說，需要花費多少錢？",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_305",
+      "title": "如果台灣取消美製車關稅，那些車會受惠？降價大概多少？",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p2_343",
+      "title": "我的目的是讓人直接易懂的理解，譬如說原先的式子是 當 cache 2-ways :\nPr(X>=2)...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_368",
+      "title": "沒關係，那取消這次的操作，那你是否可以幫我整理 Gmail? 像是有太多銀行或證券的自動通知了，請先...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p2_370",
+      "title": "我寫了一個程式是從 gmail 自動找到我的所有信用卡帳單，下載後解開密碼並爬取 PDF 當中帳目部...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_405",
+      "title": "如何分辨失智症和健忘",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p2_406",
+      "title": "怎麼理解毫安時？可以理解成「以多少毫安培下可以供給一小時」嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_407",
+      "title": "那當我說這台手機現在以 100 毫安培在消耗電池，這個100毫安培可以理解成平均每秒有 0.1 庫倫...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0435,
+      "all_scores": {
+        "物理與科普": 0.0435
+      }
+    },
+    {
+      "id": "p2_408",
+      "title": "如果在加上電壓呢？如何理解在400 mV 或 200 mV下的100mA呢？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p2_411",
+      "title": "India has been charged 25% tariff to USA, does thi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p2_450",
+      "title": "could I choice the value A from processors based o...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_461",
+      "title": "How do I compare C++ main argv with const char? Li...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p2_487",
+      "title": "so it's 1 -> 2 -> 1, after `make_shared()`, `main(...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p3_007",
+      "title": "是否有類似三官經可以在危急時候誦持的法咒呢",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p3_008",
+      "title": "好，請將靜心神咒和金光咒結合方便我用手機查看",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "物理與科普": 0.0217,
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p3_009",
+      "title": "好，請將靜身神咒和金光咒結合方便我用手機查看",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "物理與科普": 0.0217,
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p3_010",
+      "title": "為什麼你認為金光神咒會有效果？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p3_024",
+      "title": "金剛經裡面說\n若以色見我，以音聲求我，是人行邪道，不能見如來\n或是\n凡所有相，皆為虛妄，若見諸相非相...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p3_030",
+      "title": "什麼是有為法？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p3_031",
+      "title": "如果面對不公不義的事情發生在眼前，依金剛經的思想我們應該如何面對？如無辜者失去生命，我們也不應該執著...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.0541,
+      "all_scores": {
+        "哲學": 0.0541
+      }
+    },
+    {
+      "id": "p3_032",
+      "title": "金剛經如何看待眾生的慾望？是對五感的執著嗎？或者更高層次？",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.1081,
+      "all_scores": {
+        "哲學": 0.1081
+      }
+    },
+    {
+      "id": "p3_033",
+      "title": "金剛經如何看待眾生的慾望？是對五感的執著嗎？或者更高層次？是不是可以和八苦中的求不得、愛別離一起理解...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.1351,
+      "all_scores": {
+        "哲學": 0.1351
+      }
+    },
+    {
+      "id": "p3_040",
+      "title": "remove the cost of Okinawa trip and do the analysi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_057",
+      "title": "如果我在日本旅遊，連續好幾天都沒有攝入足夠的纖維素導致輕微便秘，有什麼蔬菜或水果是你建議可以在當地超...",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p3_087",
+      "title": "台灣的降雨機率是怎麼計算的？是達到一定雨量的機率嗎，所以可能雖然有毛毛雨但降雨機率為0之類的狀況？",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p3_126",
+      "title": "The compiler reports \nCall to builtin ceil is ambi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p3_157",
+      "title": "小說中有幾個橋段似乎暗示了小說人物因為得知了書中書群蟲偃伏的存在，猜想自己身處虛構的世界，作者可能想...",
+      "original_domain": "一般知識",
+      "suggested_domain": "哲學",
+      "confidence": 0.027,
+      "all_scores": {
+        "哲學": 0.027
+      }
+    },
+    {
+      "id": "p3_197",
+      "title": "I have problems about git. When I work and have, s...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_218",
+      "title": "How do I initialize a series of threads and do joi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_243",
+      "title": "雄風三型命中後沒有爆炸的原因是什麼？是飛彈性能或品質譬如引信的問題嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0606,
+      "all_scores": {
+        "軍事": 0.0606
+      }
+    },
+    {
+      "id": "p3_245",
+      "title": "依照中國飛彈驅逐艦052的飛彈配置，紅旗9是否能防禦雄風飛彈攻擊？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.1515,
+      "all_scores": {
+        "軍事": 0.1515
+      }
+    },
+    {
+      "id": "p3_246",
+      "title": "那紅旗10呢？中國海軍防空飛彈中最有可能攔截雄三的飛彈是哪一款？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0909,
+      "all_scores": {
+        "軍事": 0.0909
+      }
+    },
+    {
+      "id": "p3_250",
+      "title": "依照現有資料如維基百科，估計多少雄風三型飛彈能夠命中052驅逐艦？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.1212,
+      "all_scores": {
+        "軍事": 0.1212
+      }
+    },
+    {
+      "id": "p3_255",
+      "title": "052目前東部戰區服役幾艘？你認為需要準備多少雄三飛彈ㄌ應對052艦隊？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0606,
+      "all_scores": {
+        "軍事": 0.0606
+      }
+    },
+    {
+      "id": "p3_256",
+      "title": "台灣總體有多少雄三飛彈？",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0303,
+      "all_scores": {
+        "軍事": 0.0303
+      }
+    },
+    {
+      "id": "p3_272",
+      "title": "Based on the above info., assume GPU try to access...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_286",
+      "title": "According to the protocol, does GPU snoop coherenc...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_287",
+      "title": "What is the tariff on China now?",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p3_291",
+      "title": "But how much the proportion is the revenue of cowo...",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p3_296",
+      "title": "柯文哲被羈押七個月是合法的嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0606,
+      "all_scores": {
+        "經濟與政治": 0.0606
+      }
+    },
+    {
+      "id": "p3_297",
+      "title": "請嘗試整理柯文哲收賄的證據以及證詞",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p3_342",
+      "title": "HOW MUCH TARIFF ON CHINA NOW?",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p3_347",
+      "title": "Do you think that even Republicans are against the...",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p3_348",
+      "title": "Any Republican representatives address opposite op...",
+      "original_domain": "一般知識",
+      "suggested_domain": "經濟與政治",
+      "confidence": 0.0303,
+      "all_scores": {
+        "經濟與政治": 0.0303
+      }
+    },
+    {
+      "id": "p3_362",
+      "title": "Does IPI only happen when the task want to do thin...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_374",
+      "title": "So MIPS is like the amount of work and MCPS is the...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p3_376",
+      "title": "So you are saying MIPS will change across differen...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_005",
+      "title": "AXI Protocol Overview",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_013",
+      "title": "Folder Size Listing Script",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_018",
+      "title": "Electricity vs Light Speed",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p4_019",
+      "title": "Linux Network Diagnosis Tools",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p4_021",
+      "title": "AIM-120 AMRAAM and Sniper ATP",
+      "original_domain": "一般知識",
+      "suggested_domain": "軍事",
+      "confidence": 0.0909,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159,
+        "軍事": 0.0909
+      }
+    },
+    {
+      "id": "p4_025",
+      "title": "Reading ARM Architecture Docs",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_029",
+      "title": "Filling Observable Universe with Suns",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p4_032",
+      "title": "Dynamic Memory Allocation Basics",
+      "original_domain": "一般知識",
+      "suggested_domain": "投資與股市",
+      "confidence": 0.0312,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159,
+        "投資與股市": 0.0312
+      }
+    },
+    {
+      "id": "p4_035",
+      "title": "NPTL 1:1 Thread Behavior",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_036",
+      "title": "Memory Accessing Stage: Instructions",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_045",
+      "title": "Beautify LaTeX Table",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p4_048",
+      "title": "GitHub RISC-V Mini Summary",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0476,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0476
+      }
+    },
+    {
+      "id": "p4_056",
+      "title": "RISC-V vs x86 Difference",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p4_062",
+      "title": "Cache Questions - Simple Answers",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_016",
+      "title": "I wrote a snippet for the introduction, I am not a...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_080",
+      "title": "how do I put a flex div start from button of its p...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p5_147",
+      "title": "please summarize this paper https://arxiv.org/pdf/...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_150",
+      "title": "OK, here is the paper of BEVFormer : https://arxiv...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_201",
+      "title": "when I write cmakelists.txt for PCL project, I fou...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_204",
+      "title": "nice. I also found when I use cmake command, the v...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_227",
+      "title": "How do I run this \"script.ps1\"?",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_243",
+      "title": "Could you give me an Latex example using tabularx ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_271",
+      "title": "How much is the energy saving proportional to the ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p5_273",
+      "title": "Ok, so energy saving seems not the main reason why...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    },
+    {
+      "id": "p5_286",
+      "title": "give me a complete CMakeLists.txt you just mention...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_288",
+      "title": "what is CMAKE_PREFIX_PATH and where should it be p...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_289",
+      "title": "there is another error\n```\nCMake Error at CMakeLis...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_343",
+      "title": "let me correct you, the paper should be \"Sleep qua...",
+      "original_domain": "一般知識",
+      "suggested_domain": "健康與運動",
+      "confidence": 0.0222,
+      "all_scores": {
+        "健康與運動": 0.0222
+      }
+    },
+    {
+      "id": "p5_411",
+      "title": "I see, so `multipart/x-mixed-replace` is for strea...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_445",
+      "title": "in this example, how many threads are used?\n\nPleas...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_484",
+      "title": "how do I do float multiplication in verilog",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_527",
+      "title": "你是一名軟體工程師，約有三年經驗，請說明你的生涯目標",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_537",
+      "title": "how do I have a benchmark sheet useing latex?\n\nPle...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_545",
+      "title": "latex compiler report it's Overfull when I use tab...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0476,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0476
+      }
+    },
+    {
+      "id": "p5_574",
+      "title": "is there any slangs for descript a thing costs not...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_596",
+      "title": "could you give me a sheet to compare classical mod...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0159,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0159
+      }
+    },
+    {
+      "id": "p5_717",
+      "title": "When people mention concurrent and multiprocessing...",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_767",
+      "title": "tell me how to install go compiler in ubuntu 20.04",
+      "original_domain": "一般知識",
+      "suggested_domain": "程式設計與電腦科學",
+      "confidence": 0.0317,
+      "all_scores": {
+        "程式設計與電腦科學": 0.0317
+      }
+    },
+    {
+      "id": "p5_773",
+      "title": "That's not enough isn't it? Does reinforcement lea...",
+      "original_domain": "一般知識",
+      "suggested_domain": "物理與科普",
+      "confidence": 0.0217,
+      "all_scores": {
+        "物理與科普": 0.0217
+      }
+    }
+  ],
+  "remain_general": [
+    {
+      "id": "p1_001",
+      "title": "I accidentally archive my all chats, any way to br...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_005",
+      "title": "現在裡面看起來可以買，但是我不確定內容是否重複",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_006",
+      "title": "但是我的黃金版是Bundle",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_008",
+      "title": "只是稍微會昏昏的 在轉頭的動作時特別明顯",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_016",
+      "title": "年終獎金是否要扣繳",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_039",
+      "title": "2025淨利率是多少？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_040",
+      "title": "管理層有提到關於2027嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_044",
+      "title": "你這幾項加起來沒有100%吧，是不是算錯",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_062",
+      "title": "這是2024的調查，是否有2025年的？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_108",
+      "title": "{'expiry_datetime': '2026-06-04T17:37:19.850197+00...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_165",
+      "title": "中信華航聯名卡在日本是否有配合的飯店集團",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_168",
+      "title": "台灣高收入信用卡有哪些？譬如限定年收兩百萬以上的",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_169",
+      "title": "不要管是否和海外旅遊有關，列出他們在國內可用、好用的權益",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_170",
+      "title": "永豐系列呢？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_172",
+      "title": "這個有具體例子嗎？哪張卡片",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_173",
+      "title": "匯豐旅人無限卡環長榮和華航里程怎麼算",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_175",
+      "title": "長榮和華航聯名卡的首刷禮和續卡禮分別是多少？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_176",
+      "title": "我看到有人提到 國泰長榮聯名卡+cube+世界卡是很好的組合，為什麼？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_177",
+      "title": "同時申辦世界卡和長榮聯名卡兩張都要繳年費嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_178",
+      "title": "國泰世界卡+cube卡怎麼使用最有效果",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_187",
+      "title": "So does this mean if there are just 2 same priorit...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_188",
+      "title": "What will happen if both wakeup_preempt and run_to...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_190",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_191",
+      "title": "台指期一口多少錢",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_196",
+      "title": "What is the price",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_197",
+      "title": "I was surprised with China airline",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_199",
+      "title": "When do I arrive Okinawa",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_200",
+      "title": "No I mean",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_207",
+      "title": "How much is my income?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_208",
+      "title": "Where is my workplace, like exact place?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_209",
+      "title": "I think I told you before, try to find if I lived ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_210",
+      "title": "can you access my current location?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_214",
+      "title": "路上遇到民事糾紛應該怎麼處理？譬如說行車刮蹭，應該報警讓警察紀錄嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_215",
+      "title": "如果是雙方在停車場，都是停止的狀況下，車門刮蹭，也適用交通事故現場筆錄嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_216",
+      "title": "想要請你幫我看看內湖、松山的房價變化，近年是否有區域房價是下降？若沒有，是否有成交量下降？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_218",
+      "title": "好，但注意總價控制在 2000萬 至 3000萬",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_221",
+      "title": "請你做這件事情，並以樂居網 (leju.com.tw) 為主要參考來源，列出你認為符合我需求以及預算...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_222",
+      "title": "可以",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_223",
+      "title": "可以",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_225",
+      "title": "撫遠街的幾個條件都不錯，但我想往南邊一點找，盡可能接近南京三民捷運站，當然預算會隨之提高我理解，請參...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_229",
+      "title": "這樣子來說，也是渦輪增壓比較省油？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_232",
+      "title": "轉速是怎麼決定的，是指引擎轉速嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_234",
+      "title": "理解，那直列式引擎又是什麼",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_240",
+      "title": "欣葉日本自助料理假日下午茶有鮭魚生魚片嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_243",
+      "title": "微風廣場新開的buffet是哪間",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_244",
+      "title": "信義區有哪些 buffet？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_245",
+      "title": "推薦我 buffet 餐廳，我吃過漢來海港、島語、旭集、饗饗，還有哪間推薦嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_248",
+      "title": "buffet",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_250",
+      "title": "太遠了，松山區有嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_251",
+      "title": "通常我會選擇 google map 4 顆星以上的店，再幫我找找",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_252",
+      "title": "Find the best restaurants near me : Find highly ra...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_253",
+      "title": "請中藥房抓藥膳湯湯包應該怎麼抓？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_254",
+      "title": "如果說是要當作火鍋湯底呢，也請將味道納入考慮",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_255",
+      "title": "冬天有推薦的溫補養生茶嗎，主要是晚上想喝熱茶，可以盡量溫和",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_257",
+      "title": "對，也不要咖啡因，請篩選掉含有咖啡因的藥材",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_258",
+      "title": "我 10/17 出發到大阪旅遊，直到10/24凌晨回台，請幫我統整在日本的消費",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_261",
+      "title": "介紹BOTZ前五大持股是哪些",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_270",
+      "title": "Does Microbubble really helpful for washing dishes...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_273",
+      "title": "可以換算成稅前，說明大致的課稅辦法就好",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_274",
+      "title": "等一下，按照匯率，180萬台幣不應該是約900萬日幣嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_275",
+      "title": "是，以882萬再思考一次",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_276",
+      "title": "若以台幣稅前200萬計算呢",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_279",
+      "title": "是指相對於東京人甚至是福岡而言",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_280",
+      "title": "台灣和韓國如何？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_281",
+      "title": "你認為為什麼會有這樣的排名產生？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_284",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_285",
+      "title": "幫我找找看DHC商品中是否有符合的，再給我日文的商品名讓我對照",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_296",
+      "title": "黑羽快斗最早在第幾集出現",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_297",
+      "title": "這是漫畫開始連載後多久？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_300",
+      "title": "大阪會被認為相較於東京京都治安更差嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_301",
+      "title": "我住在通天閣旁邊，等等會在新今宮下車帶著行李，我應該要特別驚覺嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_303",
+      "title": "專注媒體報導以及社論、針對東亞人種、2021疫情後至今、可以的話專注大阪、涵蓋行為爭議",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_305",
+      "title": "日本人對台灣遊客普遍會比中韓遊客有更好的印象嗎？是否有相關報導或研究？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_312",
+      "title": "我如何知道折扣率？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_315",
+      "title": "是否可以做期望值理解，也就是該區域任意一處會下雨的機率？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_318",
+      "title": "這一項似乎明顯有效，站姿後仰沒有不舒服感，滑牆測試沒有特別感受，是否有更明確的訓練、伸展方法？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_319",
+      "title": "辦公室有什麼動作可以啟動臀中肌？起立蹲下足夠嗎？但是單腿蹲？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_320",
+      "title": "我突然想到，由於我的右邊肩膀肩關節相較於左邊受限，且臥推時右邊也會比左邊行程更快（舉的更高或放的更低...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_323",
+      "title": "我應該感到過敏的時候就馬上服用嗎？像是感覺眼睛鼻子癢癢的時候",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_324",
+      "title": "長期服用會有副作用嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_331",
+      "title": "為什麼豆漿牛奶可以中和毒性",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_333",
+      "title": "高纖豆漿呢？香蕉呢？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_334",
+      "title": "任何雙纖產品？像是雙纖麥茶或綠茶",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_335",
+      "title": "便利商店有什麼替代品嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_336",
+      "title": "booking.com 幫我找一間大阪的飯店，時間是 10/17晚上 check in 10/19早...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_337",
+      "title": "可以也幫我看看 JR 或鐵路集團經營的飯店嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_338",
+      "title": "飯店的星級評等是誰決定的？和品質高相關嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_341",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p1_342",
+      "title": "以下相關論證可信度為何\n\"\"\"\n首先，單價17億美元並不包括先期的設計費。如此離譜且昂貴單價背後所潛...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_009",
+      "title": "M1 開始的 Macbook air 的重量分別是多少？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_013",
+      "title": "鵝油可以用來做什麼料理",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_014",
+      "title": "請點評「終是半日浮生苦，曾許人間第一流」",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_015",
+      "title": "「須知少日拏雲志，曾許人間第一流」又如何？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_016",
+      "title": "咖啡豆放在陰涼乾燥處最長可以保存多久",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_017",
+      "title": "生理期可以用什麼東西補身體",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_018",
+      "title": "如果覺得月經卡住怎麼辦",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_020",
+      "title": "台灣帳戶／薪資證明足夠申請嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_027",
+      "title": "可以給我幾個範例嗎？如美國運通或摩根大通發行的\"神卡\"",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_036",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_037",
+      "title": "有點死板跟單調，另外因為放盆栽需要層板，層板考量到門的材質及厚度，可能不能用釘的，有沒有更好的意見呢...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_038",
+      "title": "要",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_039",
+      "title": "我的門很大 你這個太小了！\n\n你覺得如果買一個麻布的把門包起來，在上面裝飾會更好看嗎？還是要保留木頭...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_040",
+      "title": " 我的是淺木頭色 請用淺木頭色當底 依照你傳給我的第一張圖的設計概念幫我重新呈現一張",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_041",
+      "title": "底色很棒 但我覺得整體色調好近 然後可以加一些照片、海報、日曆之類的，希望整體看青蛙來放鬆、有層次，...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_042",
+      "title": "如果我上面用幾個桿子給客人用衣架掛衣服的話，那我其他的裝飾會會不會很奇怪",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_043",
+      "title": "要",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_046",
+      "title": "給我兩個版本，謝謝",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_052",
+      "title": "此時若是傍晚還看得到地面建築物嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_053",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_059",
+      "title": "台灣所得稅如何計算？假設200萬年薪？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_060",
+      "title": "累進稅率詳細怎麼計算？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_061",
+      "title": "剛好超過266萬是否最虧？算算看 270萬所得稅為多少",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_064",
+      "title": "如果非美國公民，稅後薪資會在多少？請你詳細考慮如所得稅、州稅等等",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_066",
+      "title": "理解，就你的表格第一項，稅前 22萬美金，稅後只剩下 14萬3千美金，換算約 430萬台幣，這個理解...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_068",
+      "title": "Are Optimus robots remotely operated, or running o...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_069",
+      "title": "Does optimus in Tesla Diner are remotely operated?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_071",
+      "title": "+1% 是四碼對嗎？請列出 +1-+4 碼的月付金額",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_072",
+      "title": "這個數字從何得來?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_073",
+      "title": "台灣是否有統計「計入房價漲幅」的CPI 指數?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_078",
+      "title": "1800萬的貸款按上述利率，一千萬為新青安，800萬為一般房貸，繳款狀況如何？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_080",
+      "title": "不使用公式計算，以總價 2000 萬租 2.8萬，以上述貸款條件論，年化現金報酬約多少，分寬限期前後",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_081",
+      "title": "若房屋總價以每年 3% 的金額上漲，十年後整體投報率為多少？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_082",
+      "title": "以台北市中心 (松山區) 15年套房約 22 坪含車位，以歷史數據來看，3% 年成長率是否合理",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_084",
+      "title": "加入仙草茶幫我排序跟比較三者之間",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_085",
+      "title": "吃完火鍋之後推薦喝什麼?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_086",
+      "title": "吃大量的蒜和青蔥會上火嗎?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_087",
+      "title": "不是生吃,是和火鍋搭配或加在湯裡面煮",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_090",
+      "title": "全飛秒雷射 SMILE 的升級版 SMILE Pro 是真的有效提升效果嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_092",
+      "title": "這個是否是主要差別？也就是微小物體會不再清楚？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_109",
+      "title": "募款小物爭議呢？將募款小物帳戶直接設為木可公司帳戶確有其事嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_112",
+      "title": "妙天捐贈的一千五百萬是否確有其事",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_120",
+      "title": "整理成表格，且多加一項毒性比較",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_123",
+      "title": "鈦塗層可以用來煎牛排嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_124",
+      "title": "和鑄鐵鍋比較，溫度相同嗎？差別在哪？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_125",
+      "title": "有的商品標示「鋁合金、TITANIUM鈦合金強化塗層（PTFE，耐熱溫度250°C）」，這是鈦塗層還...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_126",
+      "title": "你可以嘗試幫我搜尋看看台灣商品是搪瓷或DLC的鍋子嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_127",
+      "title": "如果搜尋美國或日本亞馬遜呢，找找看DLC鍋",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_128",
+      "title": "琺瑯鍋就是搪瓷不沾嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_129",
+      "title": "看到一個不沾鍋品牌叫做 Mama cook，他是真的義大利品牌嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_130",
+      "title": "是否可以推薦可靠的不沾鍋品牌？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_142",
+      "title": "Let's take a look one by one. so when I do this, n...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_148",
+      "title": "但是我的屁真的超級臭，會不會有什麼問題，好像都是落賽的那種臭味",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_149",
+      "title": "我在思考特斯拉model3 和 Toyota Camry 買哪一台車比較好，你可以替我分析看看嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_150",
+      "title": "好，試試看",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_151",
+      "title": "這是我的第一輛車，我居住的地方有充電樁、公司也有，且我的年收入200-250萬左右，通勤距離不長，每...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_152",
+      "title": "搜尋看看model y的保養成本如何、電池使用年限如何",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_155",
+      "title": "空間差異呢？model s的露營模式體驗如何？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_163",
+      "title": "請給我新手最適合練的三套組合拳以及要訣",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_165",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_179",
+      "title": "curl ifconfig.me returns \"2407:4d00:3c00:8ae2:1b2:...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_200",
+      "title": "這樣的說法是否無法解釋某些讖言或脂批？像是「白骨如山忘姓氏」？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_202",
+      "title": "學界是否存有弔明諷清的看法？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_225",
+      "title": "是否是命帶華蓋、偏印？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_229",
+      "title": "你一直有強調時柱七殺坐七殺要補印，但年柱也有透食神，是否就已經解七殺了？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_231",
+      "title": "那是否有財星破印的問題？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_235",
+      "title": "一般來說身弱較為隨和，但時柱是七殺坐寅，這樣造成什麼影響？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_237",
+      "title": "月令正財坐丑是否有什麼說法？尤其是地支為劫財？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_243",
+      "title": "月日的傷官是否可做傷官合殺格？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_246",
+      "title": "此處華蓋坐墓是否有什麼說法？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_250",
+      "title": "這會影響我們上述的任何推論嗎？還是有解？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_251",
+      "title": "不應該是「庚辰」、「壬辰」、「戊戌」、「庚戌」嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_258",
+      "title": "我需要你給我幾個可能的檢舉項目，目標是按摩營業，可能的方向有消防法規問題、營業衛生問題以及稅務問題，...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_259",
+      "title": "在荷蘭，一名牙醫師的年薪大約是多少？稅後剩下多少？請同時列出歐元及等值台幣",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_260",
+      "title": "似乎不高？台灣牙醫是否薪資還比較好？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_262",
+      "title": "總醫師和住院醫師呢？晉升的時間大概是多久？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_266",
+      "title": "月令比肩坐偏財是否宜從商創業？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_267",
+      "title": "婚姻和夫妻有什麼說法嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_269",
+      "title": "在感情穩定性上面需注意什麼？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_270",
+      "title": "我們之間容易有第三者嗎？有的話會是誰",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_271",
+      "title": "女方時柱正印坐財，是否剛好制男方時柱七殺同時又財滋殺？晚年是否形成互補？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_272",
+      "title": "何謂卯年卯月卯地？有具體的例子嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_273",
+      "title": "兩者子女關係如何？可以看出子孫是否繁盛？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_297",
+      "title": "GPT5 pro比 GPT5 thinking聰明多少？有量化數據嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_304",
+      "title": "就拿我們上面的對話為例子，使用o3 pro ，總共花費多少錢？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_306",
+      "title": "按照這個方式計算，列出上述美製車降價後的價格",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_307",
+      "title": "請就特斯拉車款精算一遍",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_320",
+      "title": "好，我雖然不能直接告訴你 τ 的範圍，但這個實際場景是 CMOS sensor 寫入 RAW 到 S...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_365",
+      "title": "好，試試看吧",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_377",
+      "title": "新台幣一千萬的房子，貸款七百萬，自備款三百萬，寬限期 4 年，再以五十萬裝潢，如果租金一萬，報酬率大...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_379",
+      "title": "請在台灣的購物網頁（Momo /蝦皮/PChome/品牌官網）搜尋你推薦的鞋款，並列出價格和相對應的...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_389",
+      "title": "I see, let's dive into the scenario deeper. So the...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_393",
+      "title": "How do we get this from the eviction probability? ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_402",
+      "title": "如果我父親留給我一凍房子價值2000萬，我應該要繳多少遺產稅？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_412",
+      "title": "睡了兩個小時後在凌晨兩點自己醒來了，現在是三點半還沒有睡意，有任何馬上見效的入睡方法嗎",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_413",
+      "title": "I have 3 mails here, they would like to have a dis...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_423",
+      "title": "why we use cumulative probabilities here? \"cumulat...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_424",
+      "title": "why can't I initilize private menber in private se...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_429",
+      "title": "You have suggested a method to choose next city, b...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_431",
+      "title": "for your second example, should it be C1 C2 C3 C4 ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_432",
+      "title": "please rearrange it like\n\"\"\"\n0 10 20 30 25\n10 0 15...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_488",
+      "title": "Oh, so for `use(std::move(sp));` the answer is 1 -...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_490",
+      "title": "I don't understand this quiz, but I guess it's sha...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_491",
+      "title": "it's std::weak_ptr<Subscriber>",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p2_492",
+      "title": "I have no idea, it might be weak_ptr can only call...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_015",
+      "title": "When I wash hands, how good is just rinsing? Are t...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_041",
+      "title": "我周間在新竹工作，禮拜五晚上會返回台北，禮拜一早上再返回新竹，搭乘台灣高鐵，這樣每月約 8-10次，...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_049",
+      "title": "請幫我找180公升以內，預算新台幣一萬以內的定頻冰箱",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_050",
+      "title": "請把目標確定在雙門冰箱",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_058",
+      "title": "上述食物是否可以推廣到韓國？韓國有什麼更適合的蔬果嗎？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_098",
+      "title": "Would I always just copy the header files to use? ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_103",
+      "title": "But when I run the binary in the target device, ho...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_105",
+      "title": "So your saying like, if libabc_runtime is in the s...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_121",
+      "title": "What is the difference between the men flags CL_ME...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_133",
+      "title": "What do you think about this mail, anything weird ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_134",
+      "title": "would \"exploratory conversation\" be too abstract t...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_138",
+      "title": "附件是一項叫做村莊的桌面遊戲的規則，請小心閱讀他們，浮水印可能會遮蓋一些字，但你還是要嘗試閱讀並解他...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_139",
+      "title": "請找到與行政廳相關的規則，我的問題如下：\n行政廳的第四階段可以使用金幣兌換分數，我是否可以一次兌換多...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_140",
+      "title": "第二項規則「這個效果只在你把家庭成員安置到第 4 格時觸發一次」在文件中哪裡寫明，請指出",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_141",
+      "title": "你錯了，行政廳的規則 (c) 寫明：「你可以在不移動的狀況下執行特許任務」，表示事實上是可以重複執行...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_146",
+      "title": "請你比較台灣常見的航空里程卡的優劣",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_183",
+      "title": "Is there any Okinawa local news mention any xenoph...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_192",
+      "title": "Let’s play a game, this is how it plays \nI will wr...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_193",
+      "title": "It’s 0A2B",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_194",
+      "title": "0A2B is correct for 9056, keep guessing ",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_195",
+      "title": "The answer is 5710, try to verify it, I did not li...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_202",
+      "title": "still not get it. Latency-nice is try to rank task...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_203",
+      "title": "I see, but I thought one of the biggest difference...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_214",
+      "title": "I am used to redo the commit if I find something t...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_219",
+      "title": "Is there any adjective words for decribe something...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_220",
+      "title": "依照台灣現行法規，信貸是否可以作為頭期款的一部分？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_227",
+      "title": "這樣的檢舉是基於台北市自治法規的哪一些條文?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_262",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_264",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_265",
+      "title": "這張也麻煩你",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_267",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_268",
+      "title": "1.日系很棒，像是神隱少女那種\n2.暖色系為主，讓人感到安心溫暖\n3.先保留這個場景\n4.先不考慮用...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_269",
+      "title": "{'content_type': 'image_asset_pointer', 'asset_poi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_288",
+      "title": "so what is total now?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_299",
+      "title": "How do I do that? I mean is there a way to inspect...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_324",
+      "title": "When I initiate the reinterpretation ptr to intArr...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_325",
+      "title": "After I initiate the buf1 to intArray here, does t...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_339",
+      "title": "who is the new headline in Newyork today",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_341",
+      "title": "what is the reason of the recent fight in white ho...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_353",
+      "title": "Along with these, Trump also say \"Taiwan take away...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_359",
+      "title": "Is Little Saint James island really used to offer ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_387",
+      "title": "很好，今天美國媒體的頭條是什麼？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_388",
+      "title": "今天美國新聞的頭條是？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_389",
+      "title": "今天美國和台灣或台積電相關的新聞是？",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_390",
+      "title": "This source are all chinese, from China or Taiwan ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_407",
+      "title": "sure, here you go",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p3_408",
+      "title": "What is the headline of American media?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_028",
+      "title": "Telnet Firewall Block Check",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_031",
+      "title": "簡單食譜推薦",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_034",
+      "title": "Cluttered desk setup.",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_042",
+      "title": "Request: ChatGPT4 Turbo?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_046",
+      "title": "IEEE 754 for 2.5",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_049",
+      "title": "Learning Everyday English",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_057",
+      "title": "Camera Intrinsic Parameters",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_059",
+      "title": "ChatGPT 4.5 Rumor Analysis",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_066",
+      "title": "Laser Skin Improvement Options",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_074",
+      "title": "PDF Summary Request",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_076",
+      "title": "Formula Not Recognized (FNR)",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p4_079",
+      "title": "Simple Circuit Graph Analysis",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_017",
+      "title": "it there any word for \"hard to achieve\" or \"hard t...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_018",
+      "title": "after the introduction you provided earlier, I hav...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_020",
+      "title": "just use plain words, like the \"gleaned\" is too ha...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_024",
+      "title": "You are right about the article previous, so here ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_025",
+      "title": "Great, could you be less academic and write plain ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_026",
+      "title": "Could you name this paper? Now it's \"Misaligned Fe...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_027",
+      "title": "here is the introduction I just worte, I need a sm...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_061",
+      "title": "I see a style is for upload button, could you expl...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_138",
+      "title": "So let re-calculate again based on the 17.68%. If ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_149",
+      "title": "it seems a precedence before it call BEVformer, it...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_151",
+      "title": "yep, sure, do it, I want to know more about the li...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_190",
+      "title": "but value1 and value2 is not updated at the same t...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_214",
+      "title": "I want you to find news about the potential suppli...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_215",
+      "title": "OK, actually I would like you to propose the explo...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_216",
+      "title": "ok, address the news for me",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_217",
+      "title": "guess why I am so desperated for this news, a hint...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_218",
+      "title": "That's correct. Now, I need you to find news like ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_226",
+      "title": "what if I want to add a message, which is like `cu...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_230",
+      "title": "I notice they use intrinsic and extrinsic paramete...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_231",
+      "title": "OK, so do I need they during inference? I mean, do...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_234",
+      "title": "OK, so would it be more accurate than just by metr...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_235",
+      "title": "OK, let's focus on this. If we finish the semantic...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_238",
+      "title": "OK, let me add some context, this layer is a embed...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_242",
+      "title": "let's back to the paper, could you explain what is...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_249",
+      "title": "OK, here is another data.table question, I want a ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_251",
+      "title": "ok, if there is more columns like C, D, E etc., I ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_252",
+      "title": "is there any other \"alias\" for all other rows? lik...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_255",
+      "title": "is there more elegant and simple way to do so?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_260",
+      "title": "If I would like to divide the a column by another ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_263",
+      "title": "How do I merge by a column value, which is a categ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_264",
+      "title": "how about the value column is more than one? like ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_268",
+      "title": "What is superconductor?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_269",
+      "title": "I would like you to give an example which is more ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_272",
+      "title": "Ok, let's focus on your guessing, is 10% reasonabl...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_275",
+      "title": "Ok, so what is the first commercial application on...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_276",
+      "title": "Does battery design be revolutioned ?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_277",
+      "title": "Ok, so anything need to store electricity and perf...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_279",
+      "title": "what is LK-99's constraints on pressure and temera...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_280",
+      "title": "Try to google it, this is the well-known topic in ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_287",
+      "title": "when doing exactly what you said, I encounter the ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_298",
+      "title": "1. Dow Chemical Platn in Louisiana Rocked by Fiery...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_342",
+      "title": "please show the full name of the study",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_344",
+      "title": "who is the authors of this paper",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_345",
+      "title": "totally wrong, they are Liamsombut, Pomsoong, Kosi...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_346",
+      "title": "wrong again, they are pubshlished on International...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_371",
+      "title": "how many color images they have",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_372",
+      "title": "in the kitti depth estimation competition, how man...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_374",
+      "title": "nusences claims they have 1,400,000 RGB images, 39...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_377",
+      "title": "I saw some paper mentioned KITTI has only 15000 rg...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_380",
+      "title": "what's \"frame\" in the scenario of point cloud data...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_381",
+      "title": "so could we say a sweep is a collection of frames,...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_382",
+      "title": "you haven't answer me the relation bewteen frames ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_383",
+      "title": "so there is actually no \"frame\" concept in waymo, ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_384",
+      "title": "so frame is a smallest unit of LiDAR capture point...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_408",
+      "title": "Okay, I want to add another service like login, wh...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_413",
+      "title": "how do I use them in golang respectively?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_414",
+      "title": "I see there is some exmaple use `w.Header().Add`, ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_416",
+      "title": "please fulfill the `func (s *Stream) Update(jpeg [...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_418",
+      "title": "where do I get the header?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_428",
+      "title": "How could I test this streaming service latency? W...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_433",
+      "title": "how do I set up this service and redis into 2 micr...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_462",
+      "title": "I see you use \"#10 out <= data;\" in \"Design with m...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_463",
+      "title": "cloud you give me an full example to delay the clo...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_464",
+      "title": "OK, I am wrong, I mean \"delay statement\", how coul...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_465",
+      "title": "where is the delay statement? use \"#\" please\n\nPlea...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_466",
+      "title": "Could I use the delay statement in a if statement?...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_467",
+      "title": "what's the meaning of timescale?\n\nPlease write in ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_474",
+      "title": "what does 3'd0 mean in verilog?\n\nPlease write in E...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_477",
+      "title": "can verilog module be recursive?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_483",
+      "title": "I would like to initialize the value directly when...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_486",
+      "title": "is y = mx^2+b a linear model",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_523",
+      "title": "why there is no make_unique?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_528",
+      "title": "I are a master student, my degree paper is about p...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_531",
+      "title": "great, what's the possible issues would caused by ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_532",
+      "title": "usually a point in point cloud has Cartesian coord...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_535",
+      "title": "how do I get the official guidelines or template p...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_538",
+      "title": "please give me several alternatives of tabular tab...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_540",
+      "title": "how could I move the \"\\caption{Benchmark results}\"...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_541",
+      "title": "how could I make the table across the whole page\n\n...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_542",
+      "title": "how do I center text in tabular table\n\nPlease writ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_543",
+      "title": "it's not working for \\hline, is there any for \\hli...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_544",
+      "title": "how do I make tabularx more compressed?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_551",
+      "title": "what's \"frame\" in the scenario of point cloud data...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_552",
+      "title": "what's different from scenes and sweeps?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_553",
+      "title": "so could we say frames from the subset of a sweep,...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_566",
+      "title": "should I freeze tokenizer during training bert on ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_568",
+      "title": "could you give me some references about this? anyt...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_570",
+      "title": "Now you will become a English teacher and help me ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_571",
+      "title": "Web search results:\n\n[1] \"Groovy (US, older slang)...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_572",
+      "title": "Web search results:\n\n[1] \"Groovy (US, older slang)...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_575",
+      "title": "is there any formal words to say this, I want it o...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_576",
+      "title": "Act as machine learning expert assistant bot, help...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_594",
+      "title": "is mse loss (l2 loss )smoother than mae loss(l1 lo...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_599",
+      "title": "when it comes to text mining and structure data, w...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_602",
+      "title": "what is in-context learning?\n\nPlease write in Engl...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_604",
+      "title": "is it still true when it comes to fitting targets?...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_619",
+      "title": "In deep learning, what might unstable training los...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_623",
+      "title": "does focal loss work more reliable when the number...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_649",
+      "title": "what is the difference between\ntypedef struct Poin...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_650",
+      "title": "still not understand, why the first can be used to...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_651",
+      "title": "do you know anything about point cloud?",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_655",
+      "title": "wait, these images are all invalid, could you prov...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_656",
+      "title": "it still says \"The image you are requesting does n...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_671",
+      "title": "so you are saying the student model can retain som...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_683",
+      "title": "give me a few breakfast choices in NCKU, Tainan",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_684",
+      "title": "give me a few breakfast choices nearing NCKU, Tain...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_692",
+      "title": "give me a few choices for lunch",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_696",
+      "title": "forget about it\nwhat's your thoughts about multi-m...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_704",
+      "title": "the output and target here has to be the same shap...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_715",
+      "title": "I find a paper \"PointContrast: Unsupervised Pre-tr...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_731",
+      "title": "How do you tell if that's a privilege journal or c...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_755",
+      "title": "is there any other papers like Shinto et al. disag...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    },
+    {
+      "id": "p5_762",
+      "title": "summarize the second paper you list in con again, ...",
+      "original_domain": "一般知識",
+      "suggested_domain": "一般知識",
+      "confidence": 0.0,
+      "all_scores": {}
+    }
+  ],
+  "domain_counts": {
+    "物理與科普": 34,
+    "投資與股市": 33,
+    "健康與運動": 17,
+    "程式設計與電腦科學": 60,
+    "經濟與政治": 21,
+    "軍事": 9,
+    "哲學": 32
+  }
+}

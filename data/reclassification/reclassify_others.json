@@ -1,0 +1,327 @@
+{
+  "summary": {
+    "total_checked": 330,
+    "potential_issues": 7
+  },
+  "by_domain": {
+    "經濟與政治": {
+      "total_items": 93,
+      "issues_found": 4,
+      "issues": [
+        {
+          "index": 53,
+          "id": "p2_261",
+          "title": "台灣主治醫師薪水如何？",
+          "conversation_id": "68b6fddb-a648-8330-b332-a00c657f9790",
+          "current_domain": "經濟與政治",
+          "scores": {
+            "programming": 0,
+            "investment": 0,
+            "military": 0,
+            "health": 7,
+            "physics": 0,
+            "philosophy": 0,
+            "economics": 1,
+            "politics": 0
+          },
+          "reasons": [
+            "High health score: 7"
+          ],
+          "suggested_domain": "健康與運動"
+        },
+        {
+          "index": 88,
+          "id": "p5_045",
+          "title": "are blueberries superfood?",
+          "conversation_id": "c8d3b74a-e9da-42da-88cd-d91781d3d6e4",
+          "current_domain": "經濟與政治",
+          "scores": {
+            "programming": 0,
+            "investment": 0,
+            "military": 0,
+            "health": 13,
+            "physics": 0,
+            "philosophy": 0,
+            "economics": 0,
+            "politics": 0
+          },
+          "reasons": [
+            "High health score: 13"
+          ],
+          "suggested_domain": "健康與運動"
+        },
+        {
+          "index": 89,
+          "id": "p5_178",
+          "title": "Could you provide some papers talking about this? ...",
+          "conversation_id": "58e5c891-2d5c-4f82-92a8-31b14930a434",
+          "current_domain": "經濟與政治",
+          "scores": {
+            "programming": 1,
+            "investment": 0,
+            "military": 0,
+            "health": 21,
+            "physics": 0,
+            "philosophy": 0,
+            "economics": 0,
+            "politics": 0
+          },
+          "reasons": [
+            "High health score: 21"
+          ],
+          "suggested_domain": "健康與運動"
+        },
+        {
+          "index": 92,
+          "id": "p5_359",
+          "title": "is biotin helpful AGA?",
+          "conversation_id": "cc9e20e6-0191-4637-b29c-9a384d8bc26c",
+          "current_domain": "經濟與政治",
+          "scores": {
+            "programming": 0,
+            "investment": 0,
+            "military": 0,
+            "health": 8,
+            "physics": 0,
+            "philosophy": 0,
+            "economics": 0,
+            "politics": 0
+          },
+          "reasons": [
+            "High health score: 8"
+          ],
+          "suggested_domain": "健康與運動"
+        }
+      ]
+    },
+    "健康與運動": {
+      "total_items": 160,
+      "issues_found": 1,
+      "issues": [
+        {
+          "index": 88,
+          "id": "p4_012",
+          "title": "Skills in Linux and CV.",
+          "conversation_id": "f7af9797-7c60-4d9c-b9b0-e0427876140f",
+          "current_domain": "健康與運動",
+          "scores": {
+            "programming": 10,
+            "investment": 0,
+            "military": 0,
+            "health": 0,
+            "physics": 0,
+            "philosophy": 0,
+            "economics": 0,
+            "politics": 0
+          },
+          "reasons": [
+            "High programming score: 10"
+          ],
+          "suggested_domain": "科技與編程 (or create new tech domain)"
+        }
+      ]
+    },
+    "物理與科普": {
+      "total_items": 51,
+      "issues_found": 0,
+      "issues": []
+    },
+    "哲學": {
+      "total_items": 26,
+      "issues_found": 2,
+      "issues": [
+        {
+          "index": 0,
+          "id": "p1_033",
+          "title": "如何 寫一個泛型 to_string_like(x) ?",
+          "conversation_id": "69478bc1-2fd8-8320-afe1-98698f2433a4",
+          "current_domain": "哲學",
+          "scores": {
+            "programming": 27,
+            "investment": 0,
+            "military": 0,
+            "health": 0,
+            "physics": 0,
+            "philosophy": 1,
+            "economics": 0,
+            "politics": 0
+          },
+          "reasons": [
+            "High programming score: 27"
+          ],
+          "suggested_domain": "科技與編程 (or create new tech domain)"
+        },
+        {
+          "index": 16,
+          "id": "p3_151",
+          "title": "這本書是否在描寫修昔底德陷阱？",
+          "conversation_id": "682603a9-e70c-8004-af0a-f2d45814b43e",
+          "current_domain": "哲學",
+          "scores": {
+            "programming": 0,
+            "investment": 0,
+            "military": 10,
+            "health": 0,
+            "physics": 0,
+            "philosophy": 1,
+            "economics": 1,
+            "politics": 3
+          },
+          "reasons": [
+            "High military score: 10"
+          ],
+          "suggested_domain": "軍事 (or Politics if geopolitical)"
+        }
+      ]
+    }
+  },
+  "details": [
+    {
+      "index": 53,
+      "id": "p2_261",
+      "title": "台灣主治醫師薪水如何？",
+      "conversation_id": "68b6fddb-a648-8330-b332-a00c657f9790",
+      "current_domain": "經濟與政治",
+      "scores": {
+        "programming": 0,
+        "investment": 0,
+        "military": 0,
+        "health": 7,
+        "physics": 0,
+        "philosophy": 0,
+        "economics": 1,
+        "politics": 0
+      },
+      "reasons": [
+        "High health score: 7"
+      ],
+      "suggested_domain": "健康與運動"
+    },
+    {
+      "index": 88,
+      "id": "p5_045",
+      "title": "are blueberries superfood?",
+      "conversation_id": "c8d3b74a-e9da-42da-88cd-d91781d3d6e4",
+      "current_domain": "經濟與政治",
+      "scores": {
+        "programming": 0,
+        "investment": 0,
+        "military": 0,
+        "health": 13,
+        "physics": 0,
+        "philosophy": 0,
+        "economics": 0,
+        "politics": 0
+      },
+      "reasons": [
+        "High health score: 13"
+      ],
+      "suggested_domain": "健康與運動"
+    },
+    {
+      "index": 89,
+      "id": "p5_178",
+      "title": "Could you provide some papers talking about this? ...",
+      "conversation_id": "58e5c891-2d5c-4f82-92a8-31b14930a434",
+      "current_domain": "經濟與政治",
+      "scores": {
+        "programming": 1,
+        "investment": 0,
+        "military": 0,
+        "health": 21,
+        "physics": 0,
+        "philosophy": 0,
+        "economics": 0,
+        "politics": 0
+      },
+      "reasons": [
+        "High health score: 21"
+      ],
+      "suggested_domain": "健康與運動"
+    },
+    {
+      "index": 92,
+      "id": "p5_359",
+      "title": "is biotin helpful AGA?",
+      "conversation_id": "cc9e20e6-0191-4637-b29c-9a384d8bc26c",
+      "current_domain": "經濟與政治",
+      "scores": {
+        "programming": 0,
+        "investment": 0,
+        "military": 0,
+        "health": 8,
+        "physics": 0,
+        "philosophy": 0,
+        "economics": 0,
+        "politics": 0
+      },
+      "reasons": [
+        "High health score: 8"
+      ],
+      "suggested_domain": "健康與運動"
+    },
+    {
+      "index": 88,
+      "id": "p4_012",
+      "title": "Skills in Linux and CV.",
+      "conversation_id": "f7af9797-7c60-4d9c-b9b0-e0427876140f",
+      "current_domain": "健康與運動",
+      "scores": {
+        "programming": 10,
+        "investment": 0,
+        "military": 0,
+        "health": 0,
+        "physics": 0,
+        "philosophy": 0,
+        "economics": 0,
+        "politics": 0
+      },
+      "reasons": [
+        "High programming score: 10"
+      ],
+      "suggested_domain": "科技與編程 (or create new tech domain)"
+    },
+    {
+      "index": 0,
+      "id": "p1_033",
+      "title": "如何 寫一個泛型 to_string_like(x) ?",
+      "conversation_id": "69478bc1-2fd8-8320-afe1-98698f2433a4",
+      "current_domain": "哲學",
+      "scores": {
+        "programming": 27,
+        "investment": 0,
+        "military": 0,
+        "health": 0,
+        "physics": 0,
+        "philosophy": 1,
+        "economics": 0,
+        "politics": 0
+      },
+      "reasons": [
+        "High programming score: 27"
+      ],
+      "suggested_domain": "科技與編程 (or create new tech domain)"
+    },
+    {
+      "index": 16,
+      "id": "p3_151",
+      "title": "這本書是否在描寫修昔底德陷阱？",
+      "conversation_id": "682603a9-e70c-8004-af0a-f2d45814b43e",
+      "current_domain": "哲學",
+      "scores": {
+        "programming": 0,
+        "investment": 0,
+        "military": 10,
+        "health": 0,
+        "physics": 0,
+        "philosophy": 1,
+        "economics": 1,
+        "politics": 3
+      },
+      "reasons": [
+        "High military score: 10"
+      ],
+      "suggested_domain": "軍事 (or Politics if geopolitical)"
+    }
+  ]
+}
