@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Knowledge Extraction Schema",
+  "description": "Schema for extracted knowledge items from GPT conversations",
+  "type": "object",
+  "properties": {
+    "extraction_metadata": {
+      "type": "object",
+      "properties": {
+        "source_file": { "type": "string" },
+        "extraction_date": { "type": "string" },
+        "total_conversations_processed": { "type": "integer" },
+        "knowledge_items_extracted": { "type": "integer" }
+      }
+    },
+    "knowledge_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "original_question", "explanation", "suggested_domain"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for this knowledge item"
+          },
+          "title": {
+            "type": "string",
+            "description": "Concise title for this knowledge piece"
+          },
+          "original_question": {
+            "type": "string",
+            "description": "The original question or context that prompted this discussion"
+          },
+          "explanation": {
+            "type": "string",
+            "description": "GPT's detailed explanation (preserved in original language)"
+          },
+          "suggested_domain": {
+            "type": "string",
+            "description": "Emergent category suggested by the agent"
+          },
+          "suggested_topics": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Related topics/tags"
+          },
+          "source_conversation": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "conversation_id": { "type": "string" },
+              "create_time": { "type": "number" }
+            }
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "uncertain"],
+            "description": "Agent's confidence that this is valuable knowledge"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Any notes or flags for user review"
+          }
+        }
+      }
+    },
+    "skipped_conversations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      },
+      "description": "Conversations skipped (trivial, daily chat, etc.)"
+    },
+    "uncertain_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "brief_description": { "type": "string" },
+          "reason_for_uncertainty": { "type": "string" }
+        }
+      },
+      "description": "Items flagged for user review"
+    }
+  }
+}
