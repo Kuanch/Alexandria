@@ -312,3 +312,14 @@ class Database:
                 (limit,)
             ).fetchall()
             return [dict(row) for row in rows]
+
+    def get_articles_by_conversation(self, conversation_id: str) -> List[Dict[str, Any]]:
+        """Get all articles in a conversation, ordered by ID."""
+        with self.get_connection() as conn:
+            rows = conn.execute(
+                """SELECT * FROM articles
+                   WHERE conversation_id = ?
+                   ORDER BY id""",
+                (conversation_id,)
+            ).fetchall()
+            return [dict(row) for row in rows]
