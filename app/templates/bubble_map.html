@@ -244,6 +244,14 @@
                     <label class="block text-sm font-medium mb-2">Similarity Threshold: <span id="threshold-value">{{ similarity_threshold }}</span></label>
                     <input type="range" id="threshold" min="0.5" max="0.95" step="0.05" value="{{ similarity_threshold }}" class="w-full accent-primary">
                 </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Date Range</label>
+                    <div class="flex gap-2 items-center">
+                        <input type="date" id="date-from" class="flex-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#283039] px-3 py-2 text-sm">
+                        <span class="text-slate-400">to</span>
+                        <input type="date" id="date-to" class="flex-1 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#283039] px-3 py-2 text-sm">
+                    </div>
+                </div>
                 <button id="apply-settings" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors mt-4">
                     Apply & Refresh
                 </button>
@@ -259,6 +267,8 @@
         similarityThreshold: {{ similarity_threshold }},
         topN: {{ top_n_conversations }},
         category: '',
+        dateFrom: '',
+        dateTo: '',
         categoryColors: {
             '01_programming': '#137fec',
             '02_economics_politics': '#ef4444',
@@ -344,6 +354,8 @@
         CONFIG.topN = parseInt(document.getElementById('top-n').value);
         CONFIG.similarityThreshold = parseFloat(document.getElementById('threshold').value);
         CONFIG.category = document.getElementById('category-filter').value;
+        CONFIG.dateFrom = document.getElementById('date-from').value;
+        CONFIG.dateTo = document.getElementById('date-to').value;
         closeSettings();
         loadMapData();
     }
@@ -365,6 +377,12 @@
         let url = `/api/map/data?top_n=${CONFIG.topN}&threshold=${CONFIG.similarityThreshold}`;
         if (CONFIG.category) {
             url += `&category=${CONFIG.category}`;
+        }
+        if (CONFIG.dateFrom) {
+            url += `&date_from=${CONFIG.dateFrom}`;
+        }
+        if (CONFIG.dateTo) {
+            url += `&date_to=${CONFIG.dateTo}`;
         }
 
         try {
@@ -664,7 +682,8 @@
 
             document.getElementById('panel-badge').textContent = 'Article';
             document.getElementById('panel-badge').className = 'bg-secondary/20 text-secondary px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider';
-            document.getElementById('panel-meta').textContent = `${article.word_count} words`;
+            const datePart = article.created_date ? ` • ${article.created_date}` : '';
+            document.getElementById('panel-meta').textContent = `${article.word_count} words${datePart}`;
             document.getElementById('panel-title').textContent = article.title;
             document.getElementById('panel-subtitle').textContent = `From "${article.source_conversation || 'Unknown'}" conversation`;
 
@@ -722,17 +741,19 @@
             document.getElementById('panel-title').textContent = conv.title;
             document.getElementById('panel-subtitle').textContent = 'Topic cluster with multiple chats';
 
-            const articlesHtml = conv.articles.map(a => `
+            const articlesHtml = conv.articles.map(a => {
+                const datePart = a.created_date ? ` • ${a.created_date}` : '';
+                return `
                 <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer transition-colors" onclick="showArticleDetail('${a.id}')">
                     <div class="size-8 rounded-full bg-slate-200 dark:bg-surface-dark border-2 border-primary flex-shrink-0 flex items-center justify-center">
                         <span class="material-symbols-outlined text-primary text-[14px]">chat_bubble</span>
                     </div>
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-medium text-slate-800 dark:text-white truncate">${escapeHtml(a.title)}</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">${a.category_name} • ${a.word_count} words</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${a.category_name} • ${a.word_count} words${datePart}</p>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
 
             document.getElementById('panel-content').innerHTML = `
                 <div class="space-y-2">

@@ -85,6 +85,8 @@ async def search_api(
     q: str = Query(..., min_length=1, description="Search query"),
     mode: str = Query("hybrid", description="Search mode"),
     categories: Optional[str] = Query(None),
+    date_from: Optional[str] = Query(None, description="Filter from date (YYYY-MM-DD)"),
+    date_to: Optional[str] = Query(None, description="Filter to date (YYYY-MM-DD)"),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0),
 ) -> SearchResponse:
@@ -94,14 +96,14 @@ async def search_api(
     category_list = categories.split(",") if categories else None
 
     if mode == "keyword":
-        results = _keyword_search(q, category_list, limit, offset)
-        total = keyword_service.get_count(q, category_list)
+        results = _keyword_search(q, category_list, limit, offset, date_from, date_to)
+        total = keyword_service.get_count(q, category_list, date_from, date_to)
     elif mode == "semantic":
-        results = _semantic_search(q, category_list, limit)
+        results = _semantic_search(q, category_list, limit, date_from, date_to)
         total = len(results)
     else:  # hybrid
-        results = _hybrid_search(q, category_list, limit, offset)
-        total = keyword_service.get_count(q, category_list)
+        results = _hybrid_search(q, category_list, limit, offset, date_from, date_to)
+        total = keyword_service.get_count(q, category_list, date_from, date_to)
 
     took_ms = (time.time() - start_time) * 1000
 
@@ -119,9 +121,11 @@ def _keyword_search(
     categories: Optional[List[str]],
     limit: int,
     offset: int,
+    date_from: Optional[str] = None,
+    date_to: Optional[str] = None,
 ) -> List[dict]:
     """Perform keyword search."""
-    results = keyword_service.search(query, categories, limit, offset)
+    results = keyword_service.search(query, categories, limit, offset, date_from, date_to)
     return [_format_result(r, "keyword") for r in results]
 
 
@@ -129,6 +133,8 @@ def _semantic_search(
     query: str,
     categories: Optional[List[str]],
     limit: int,
+    date_from: Optional[str] = None,
+    date_to: Optional[str] = None,
 ) -> List[dict]:
     """Perform semantic search."""
     semantic = get_semantic_service()
@@ -142,6 +148,13 @@ def _semantic_search(
             # Get full article data
             article = db.get_article(r["id"])
             if article:
+                # Apply date filtering
+                created_date = article.get("created_date")
+                if date_from and created_date and created_date < date_from:
+                    continue
+                if date_to and created_date and created_date > date_to:
+                    continue
+
                 article["score"] = r["score"]
                 article["snippet"] = _create_snippet(article.get("explanation", ""), query)
                 output.append(_format_result(article, "semantic"))
@@ -156,10 +169,12 @@ def _hybrid_search(
     categories: Optional[List[str]],
     limit: int,
     offset: int,
+    date_from: Optional[str] = None,
+    date_to: Optional[str] = None,
 ) -> List[dict]:
     """Perform hybrid search combining keyword and semantic."""
-    # Get keyword results
-    keyword_results = keyword_service.search(query, categories, limit * 2, 0)
+    # Get keyword results (with date filter)
+    keyword_results = keyword_service.search(query, categories, limit * 2, 0, date_from, date_to)
 
     # Get semantic results
     semantic = get_semantic_service()
@@ -181,18 +196,28 @@ def _hybrid_search(
         }
 
     for r in semantic_results:
+        # Get full article for date filtering
+        article = db.get_article(r["id"])
+        if not article:
+            continue
+
+        # Apply date filtering for semantic results
+        created_date = article.get("created_date")
+        if date_from and created_date and created_date < date_from:
+            continue
+        if date_to and created_date and created_date > date_to:
+            continue
+
         if r["id"] in scores:
             scores[r["id"]]["semantic"] = r.get("score", 0)
         else:
-            article = db.get_article(r["id"])
-            if article:
-                article["score"] = r["score"]
-                article["snippet"] = _create_snippet(article.get("explanation", ""), query)
-                scores[r["id"]] = {
-                    "keyword": 0,
-                    "semantic": r.get("score", 0),
-                    "data": article,
-                }
+            article["score"] = r["score"]
+            article["snippet"] = _create_snippet(article.get("explanation", ""), query)
+            scores[r["id"]] = {
+                "keyword": 0,
+                "semantic": r.get("score", 0),
+                "data": article,
+            }
 
     # Calculate combined scores
     results = []
@@ -224,6 +249,7 @@ def _format_result(article: dict, match_type: str) -> dict:
         "snippet": article.get("snippet", ""),
         "score": article.get("score", 0),
         "match_type": match_type,
+        "created_date": article.get("created_date"),
     }
 
 

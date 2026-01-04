@@ -29,6 +29,7 @@ class SearchResult(BaseModel):
     match_type: Literal["keyword", "semantic", "both"] = Field(
         ..., description="How this result was matched"
     )
+    created_date: Optional[str] = Field(None, description="Article creation date (YYYY-MM-DD)")
 
 
 class SearchResponse(BaseModel):

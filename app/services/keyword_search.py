@@ -18,6 +18,8 @@ class KeywordSearchService:
         categories: Optional[List[str]] = None,
         limit: int = 20,
         offset: int = 0,
+        date_from: Optional[str] = None,
+        date_to: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Search articles using FTS5.
@@ -31,35 +33,36 @@ class KeywordSearchService:
             return []
 
         with self.db.get_connection() as conn:
-            # Build query with optional category filter
+            # Build query with optional filters
+            conditions = ["articles_fts MATCH ?"]
+            params = [fts_query]
+
             if categories:
                 placeholders = ",".join("?" * len(categories))
-                sql = f"""
-                    SELECT
-                        a.*,
-                        bm25(articles_fts, 1, 2, 3, 5) as score,
-                        snippet(articles_fts, 3, '<mark>', '</mark>', '...', 32) as snippet
-                    FROM articles_fts fts
-                    JOIN articles a ON fts.id = a.id
-                    WHERE articles_fts MATCH ?
-                    AND a.category IN ({placeholders})
-                    ORDER BY score
-                    LIMIT ? OFFSET ?
-                """
-                params = [fts_query] + categories + [limit, offset]
-            else:
-                sql = """
-                    SELECT
-                        a.*,
-                        bm25(articles_fts, 1, 2, 3, 5) as score,
-                        snippet(articles_fts, 3, '<mark>', '</mark>', '...', 32) as snippet
-                    FROM articles_fts fts
-                    JOIN articles a ON fts.id = a.id
-                    WHERE articles_fts MATCH ?
-                    ORDER BY score
-                    LIMIT ? OFFSET ?
-                """
-                params = [fts_query, limit, offset]
+                conditions.append(f"a.category IN ({placeholders})")
+                params.extend(categories)
+
+            if date_from:
+                conditions.append("a.created_date >= ?")
+                params.append(date_from)
+
+            if date_to:
+                conditions.append("a.created_date <= ?")
+                params.append(date_to)
+
+            where_clause = " AND ".join(conditions)
+            sql = f"""
+                SELECT
+                    a.*,
+                    bm25(articles_fts, 1, 2, 3, 5) as score,
+                    snippet(articles_fts, 3, '<mark>', '</mark>', '...', 32) as snippet
+                FROM articles_fts fts
+                JOIN articles a ON fts.id = a.id
+                WHERE {where_clause}
+                ORDER BY score
+                LIMIT ? OFFSET ?
+            """
+            params.extend([limit, offset])
 
             try:
                 rows = conn.execute(sql, params).fetchall()
@@ -116,30 +119,42 @@ class KeywordSearchService:
 
         return results[:limit]
 
-    def get_count(self, query: str, categories: Optional[List[str]] = None) -> int:
+    def get_count(
+        self,
+        query: str,
+        categories: Optional[List[str]] = None,
+        date_from: Optional[str] = None,
+        date_to: Optional[str] = None,
+    ) -> int:
         """Get total count of matching articles."""
         fts_query = self._prepare_query(query)
         if not fts_query:
             return 0
 
         with self.db.get_connection() as conn:
+            conditions = ["articles_fts MATCH ?"]
+            params = [fts_query]
+
             if categories:
                 placeholders = ",".join("?" * len(categories))
-                sql = f"""
-                    SELECT COUNT(*) as count
-                    FROM articles_fts fts
-                    JOIN articles a ON fts.id = a.id
-                    WHERE articles_fts MATCH ?
-                    AND a.category IN ({placeholders})
-                """
-                params = [fts_query] + categories
-            else:
-                sql = """
-                    SELECT COUNT(*) as count
-                    FROM articles_fts
-                    WHERE articles_fts MATCH ?
-                """
-                params = [fts_query]
+                conditions.append(f"a.category IN ({placeholders})")
+                params.extend(categories)
+
+            if date_from:
+                conditions.append("a.created_date >= ?")
+                params.append(date_from)
+
+            if date_to:
+                conditions.append("a.created_date <= ?")
+                params.append(date_to)
+
+            where_clause = " AND ".join(conditions)
+            sql = f"""
+                SELECT COUNT(*) as count
+                FROM articles_fts fts
+                JOIN articles a ON fts.id = a.id
+                WHERE {where_clause}
+            """
 
             try:
                 row = conn.execute(sql, params).fetchone()

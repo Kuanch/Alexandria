@@ -1,6 +1,7 @@
 """Indexer service to load data from JSON into the database."""
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 
@@ -69,8 +70,16 @@ class Indexer:
         # Handle source_conversation - could be string or dict
         source_conv = item.get("source_conversation")
         conversation_id = None
+        created_date = None
         if isinstance(source_conv, dict):
             conversation_id = source_conv.get("conversation_id")
+            # Extract and convert create_time to YYYY-MM-DD
+            create_time = source_conv.get("create_time")
+            if create_time:
+                try:
+                    created_date = datetime.fromtimestamp(create_time).strftime("%Y-%m-%d")
+                except (ValueError, OSError):
+                    pass  # Invalid timestamp
             source_conv = source_conv.get("title", "")
         elif not isinstance(source_conv, str):
             source_conv = None
@@ -92,6 +101,7 @@ class Indexer:
             "category_name": category_name,
             "file_path": item.get("file_path"),
             "word_count": word_count,
+            "created_date": created_date,
         }
 
     def _normalize_category(self, category: str) -> str:

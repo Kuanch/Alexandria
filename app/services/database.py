@@ -34,6 +34,7 @@ class Database:
                     topic_id TEXT,
                     file_path TEXT,
                     word_count INTEGER DEFAULT 0,
+                    created_date TEXT,
                     created_at TEXT DEFAULT CURRENT_TIMESTAMP
                 )
             """)
@@ -41,6 +42,12 @@ class Database:
             # Add conversation_id column if it doesn't exist (migration)
             try:
                 conn.execute("ALTER TABLE articles ADD COLUMN conversation_id TEXT")
+            except sqlite3.OperationalError:
+                pass  # Column already exists
+
+            # Add created_date column if it doesn't exist (migration)
+            try:
+                conn.execute("ALTER TABLE articles ADD COLUMN created_date TEXT")
             except sqlite3.OperationalError:
                 pass  # Column already exists
 
@@ -138,8 +145,9 @@ class Database:
             conn.execute("""
                 INSERT OR REPLACE INTO articles
                 (id, title, original_question, explanation, confidence,
-                 source_conversation, conversation_id, category, category_name, file_path, word_count)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 source_conversation, conversation_id, category, category_name,
+                 file_path, word_count, created_date)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 article["id"],
                 article["title"],
@@ -152,6 +160,7 @@ class Database:
                 article["category_name"],
                 article.get("file_path"),
                 article.get("word_count", 0),
+                article.get("created_date"),
             ))
             conn.commit()
             return True

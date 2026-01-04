@@ -106,6 +106,20 @@
                 </button>
                 {% endfor %}
             </div>
+
+            <!-- Date Filter -->
+            <div class="flex items-center gap-3 flex-wrap justify-center">
+                <span class="text-text-secondary text-sm flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                    Date:
+                </span>
+                <input type="date" id="date-from" class="h-9 px-3 rounded-lg bg-surface-dark text-white text-sm border border-transparent focus:border-primary focus:outline-none" placeholder="From">
+                <span class="text-text-secondary">to</span>
+                <input type="date" id="date-to" class="h-9 px-3 rounded-lg bg-surface-dark text-white text-sm border border-transparent focus:border-primary focus:outline-none" placeholder="To">
+                <button id="clear-dates" class="h-9 px-3 rounded-lg bg-surface-dark text-text-secondary text-sm hover:text-white hover:bg-[#323b46] transition-colors hidden">
+                    <span class="material-symbols-outlined text-[16px]">close</span>
+                </button>
+            </div>
         </div>
 
         <!-- Results Section -->
@@ -154,6 +168,8 @@ const categoryColors = {
 // State
 let currentQuery = '';
 let currentCategory = '';
+let currentDateFrom = '';
+let currentDateTo = '';
 let currentOffset = 0;
 const perPage = 20;
 let totalResults = 0;
@@ -169,6 +185,9 @@ const loadMoreContainer = document.getElementById('load-more-container');
 const loadMoreBtn = document.getElementById('load-more-btn');
 const categoryChips = document.querySelectorAll('.category-chip');
 const statsBadge = document.getElementById('stats-badge');
+const dateFromInput = document.getElementById('date-from');
+const dateToInput = document.getElementById('date-to');
+const clearDatesBtn = document.getElementById('clear-dates');
 
 // Load stats on page load
 async function loadStats() {
@@ -208,6 +227,12 @@ async function search(append = false) {
 
         if (currentCategory) {
             params.append('categories', currentCategory);
+        }
+        if (currentDateFrom) {
+            params.append('date_from', currentDateFrom);
+        }
+        if (currentDateTo) {
+            params.append('date_to', currentDateTo);
         }
 
         const response = await fetch(`/api/search?${params}`);
@@ -254,12 +279,15 @@ function createResultCard(result) {
     const matchIcon = result.match_type === 'both' ? 'auto_awesome' :
                       result.match_type === 'semantic' ? 'psychology' : 'text_fields';
 
+    const dateDisplay = result.created_date ? `<span>•</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span>${result.created_date}</span>` : '';
+
     card.innerHTML = `
         <div class="flex justify-between items-start">
             <div class="flex flex-col gap-1 flex-1 min-w-0">
                 <h3 class="text-white text-lg font-bold group-hover:text-primary transition-colors truncate">${escapeHtml(result.title)}</h3>
                 <div class="flex items-center gap-2 text-xs font-medium text-text-secondary uppercase tracking-wider flex-wrap">
                     <span class="${colors.bg} ${colors.text} px-2 py-0.5 rounded">${escapeHtml(result.category_name)}</span>
+                    ${dateDisplay}
                     <span>•</span>
                     <span class="flex items-center gap-1">
                         <span class="material-symbols-outlined text-[14px]">${matchIcon}</span>
@@ -327,6 +355,35 @@ categoryChips.forEach(chip => {
 // Load more
 loadMoreBtn.addEventListener('click', () => {
     search(true);
+});
+
+// Date filter changes
+function updateDateFilter() {
+    currentDateFrom = dateFromInput.value;
+    currentDateTo = dateToInput.value;
+    // Show/hide clear button
+    if (currentDateFrom || currentDateTo) {
+        clearDatesBtn.classList.remove('hidden');
+    } else {
+        clearDatesBtn.classList.add('hidden');
+    }
+    if (currentQuery) {
+        search();
+    }
+}
+
+dateFromInput.addEventListener('change', updateDateFilter);
+dateToInput.addEventListener('change', updateDateFilter);
+
+clearDatesBtn.addEventListener('click', () => {
+    dateFromInput.value = '';
+    dateToInput.value = '';
+    currentDateFrom = '';
+    currentDateTo = '';
+    clearDatesBtn.classList.add('hidden');
+    if (currentQuery) {
+        search();
+    }
 });
 
 // Initialize

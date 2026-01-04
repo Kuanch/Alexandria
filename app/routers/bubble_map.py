@@ -41,6 +41,8 @@ async def get_map_data(
     top_n: Optional[int] = Query(None, description="Number of top conversations to include"),
     threshold: Optional[float] = Query(None, description="Similarity threshold for connections"),
     category: Optional[str] = Query(None, description="Filter by category"),
+    date_from: Optional[str] = Query(None, description="Filter from date (YYYY-MM-DD)"),
+    date_to: Optional[str] = Query(None, description="Filter to date (YYYY-MM-DD)"),
 ):
     """
     Get bubble map data for D3.js visualization.
@@ -55,18 +57,28 @@ async def get_map_data(
 
     # Get all articles with conversation_id
     with db.get_connection() as conn:
-        query = """
-            SELECT id, title, source_conversation, conversation_id, category, category_name,
-                   explanation, word_count
-            FROM articles
-            WHERE conversation_id IS NOT NULL AND conversation_id != ''
-        """
-        if category:
-            query += " AND category = ?"
-            rows = conn.execute(query, (category,)).fetchall()
-        else:
-            rows = conn.execute(query).fetchall()
+        conditions = ["conversation_id IS NOT NULL", "conversation_id != ''"]
+        params = []
 
+        if category:
+            conditions.append("category = ?")
+            params.append(category)
+
+        if date_from:
+            conditions.append("created_date >= ?")
+            params.append(date_from)
+
+        if date_to:
+            conditions.append("created_date <= ?")
+            params.append(date_to)
+
+        query = f"""
+            SELECT id, title, source_conversation, conversation_id, category, category_name,
+                   explanation, word_count, created_date
+            FROM articles
+            WHERE {' AND '.join(conditions)}
+        """
+        rows = conn.execute(query, params).fetchall()
         articles = [dict(row) for row in rows]
 
     # Group articles by conversation
@@ -114,6 +126,7 @@ async def get_map_data(
                 "category": article["category"],
                 "category_name": article["category_name"],
                 "word_count": article["word_count"],
+                "created_date": article.get("created_date"),
                 "size": 10,
             })
             article_ids.append(article["id"])
@@ -220,6 +233,7 @@ async def get_article_detail(article_id: str):
         "source_conversation": article.get("source_conversation"),
         "conversation_id": article.get("conversation_id"),
         "word_count": article.get("word_count", 0),
+        "created_date": article.get("created_date"),
     }
 
 
@@ -229,7 +243,7 @@ async def get_conversation_articles(conversation_id: str):
     with db.get_connection() as conn:
         rows = conn.execute("""
             SELECT id, title, original_question, explanation, category, category_name,
-                   word_count, source_conversation
+                   word_count, source_conversation, created_date
             FROM articles
             WHERE conversation_id = ?
             ORDER BY id
