@@ -1,523 +1,782 @@
-{% extends "base.html" %}
-
-{% block title %}Bubble Map - Knowledge Map{% endblock %}
-
-{% block extra_head %}
-<style>
-    .map-container {
-        display: flex;
-        height: calc(100vh - 200px);
-        min-height: 600px;
-        gap: 1rem;
-    }
-
-    #graph-container {
-        flex: 1;
-        background: var(--pico-card-background-color);
-        border-radius: var(--pico-border-radius);
-        overflow: hidden;
-        position: relative;
-    }
-
-    #graph-svg {
-        width: 100%;
-        height: 100%;
-    }
-
-    #detail-panel {
-        width: 400px;
-        background: var(--pico-card-background-color);
-        border-radius: var(--pico-border-radius);
-        padding: 1.5rem;
-        overflow-y: auto;
-        display: none;
-    }
-
-    #detail-panel.active {
-        display: block;
-    }
-
-    #detail-panel h3 {
-        margin-top: 0;
-        border-bottom: 1px solid var(--pico-muted-border-color);
-        padding-bottom: 0.5rem;
-    }
-
-    #detail-panel .meta {
-        color: var(--pico-muted-color);
-        font-size: 0.85rem;
-        margin-bottom: 1rem;
-    }
-
-    #detail-panel .content {
-        line-height: 1.7;
-    }
-
-    #detail-panel .close-btn {
-        position: absolute;
-        top: 0.5rem;
-        right: 0.5rem;
-        background: none;
-        border: none;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: var(--pico-muted-color);
-    }
-
-    .controls {
-        display: flex;
-        gap: 1rem;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-
-    .controls label {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin: 0;
-    }
-
-    .controls select, .controls input {
-        margin: 0;
-        padding: 0.5rem;
-    }
-
-    .legend {
-        display: flex;
-        gap: 1.5rem;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
-    }
-
-    .legend-item {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.85rem;
-    }
-
-    .legend-circle {
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-    }
-
-    .legend-line {
-        width: 30px;
-        height: 2px;
-    }
-
-    /* Node styles */
-    .node-conversation {
-        fill: #4a90d9;
-        stroke: #2e5d8c;
-        stroke-width: 2px;
-        cursor: pointer;
-    }
-
-    .node-article {
-        fill: #6cc644;
-        stroke: #4a8c31;
-        stroke-width: 1.5px;
-        cursor: pointer;
-    }
-
-    .node:hover {
-        stroke-width: 3px;
-        filter: brightness(1.1);
-    }
-
-    .node-label {
-        font-size: 10px;
-        pointer-events: none;
-        fill: var(--pico-color);
-    }
-
-    .link-parent-child {
-        stroke: #888;
-        stroke-opacity: 0.6;
-        stroke-width: 2px;
-    }
-
-    .link-similarity {
-        stroke: #e67e22;
-        stroke-opacity: 0.4;
-        stroke-width: 1.5px;
-        stroke-dasharray: 4,2;
-    }
-
-    .tooltip {
-        position: absolute;
-        padding: 0.5rem 0.75rem;
-        background: rgba(0, 0, 0, 0.85);
-        color: white;
-        border-radius: 4px;
-        font-size: 0.85rem;
-        pointer-events: none;
-        z-index: 1000;
-        max-width: 300px;
-    }
-
-    .stats-bar {
-        display: flex;
-        gap: 2rem;
-        margin-bottom: 1rem;
-        color: var(--pico-muted-color);
-        font-size: 0.9rem;
-    }
-
-    @media (max-width: 900px) {
-        .map-container {
-            flex-direction: column;
-            height: auto;
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Bubble Map - Knowledge Map</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "secondary": "#ec1368",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1b2633",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
 
-        #detail-panel {
-            width: 100%;
-            max-height: 400px;
+        /* D3 Graph Styles */
+        .conversation-node {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .conversation-node:hover {
+            filter: brightness(1.1);
+        }
+        .article-node {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .article-node:hover {
+            filter: brightness(1.2);
+        }
+        .link-parent {
+            stroke: #137fec;
+            stroke-opacity: 0.5;
+            stroke-width: 2px;
+        }
+        .link-similarity {
+            stroke: #ec1368;
+            stroke-opacity: 0.4;
+            stroke-width: 1.5px;
+            stroke-dasharray: 4,2;
+        }
+        .node-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            fill: white;
+            text-anchor: middle;
+            pointer-events: none;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        .article-label {
+            font-size: 10px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .article-node:hover + .article-label,
+        .article-label:hover {
+            opacity: 1;
         }
 
-        #graph-container {
-            height: 500px;
+        /* Category colors */
+        .cat-programming { --cat-color: #137fec; }
+        .cat-investment { --cat-color: #10b981; }
+        .cat-health { --cat-color: #ec1368; }
+        .cat-science { --cat-color: #8b5cf6; }
+        .cat-philosophy { --cat-color: #f59e0b; }
+        .cat-military { --cat-color: #6b7280; }
+        .cat-general { --cat-color: #06b6d4; }
+        .cat-economics { --cat-color: #ef4444; }
+
+        /* Hide scrollbar but allow scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-    }
-</style>
-{% endblock %}
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
 
-{% block content %}
-<h1>Bubble Map</h1>
-<p>Explore conversations and their articles visually. Click a bubble to view its content.</p>
-
-<div class="controls">
-    <label>
-        Category:
-        <select id="category-filter">
-            <option value="">All Categories</option>
-            {% for cat in categories %}
-            <option value="{{ cat.slug }}">{{ cat.name }} ({{ cat.count }})</option>
-            {% endfor %}
-        </select>
-    </label>
-    <label>
-        Top Conversations:
-        <input type="number" id="top-n" value="{{ top_n_conversations }}" min="5" max="100" style="width: 80px;">
-    </label>
-    <label>
-        Similarity Threshold:
-        <input type="range" id="threshold" min="0.5" max="0.95" step="0.05" value="{{ similarity_threshold }}" style="width: 150px;">
-        <span id="threshold-value">{{ similarity_threshold }}</span>
-    </label>
-    <button id="refresh-btn" class="secondary">Refresh Map</button>
-</div>
-
-<div class="legend">
-    <div class="legend-item">
-        <div class="legend-circle" style="background: #4a90d9;"></div>
-        <span>Conversation</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-circle" style="background: #6cc644;"></div>
-        <span>Article</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-line" style="background: #888;"></div>
-        <span>Parent-Child</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-line" style="background: #e67e22; border-style: dashed;"></div>
-        <span>Similar Content</span>
-    </div>
-</div>
-
-<div class="stats-bar" id="stats-bar">
-    Loading...
-</div>
-
-<div class="map-container">
-    <div id="graph-container">
-        <svg id="graph-svg"></svg>
-        <div class="tooltip" id="tooltip" style="display: none;"></div>
-    </div>
-    <div id="detail-panel">
-        <button class="close-btn" id="close-panel">&times;</button>
-        <div id="panel-content"></div>
-    </div>
-</div>
-{% endblock %}
-
-{% block extra_scripts %}
-<script src="https://d3js.org/d3.v7.min.js"></script>
-<script>
-// Global state
-let simulation = null;
-let currentData = null;
-
-// DOM elements
-const svg = d3.select("#graph-svg");
-const container = document.getElementById("graph-container");
-const tooltip = document.getElementById("tooltip");
-const detailPanel = document.getElementById("detail-panel");
-const panelContent = document.getElementById("panel-content");
-const statsBar = document.getElementById("stats-bar");
-
-// Controls
-const categoryFilter = document.getElementById("category-filter");
-const topNInput = document.getElementById("top-n");
-const thresholdInput = document.getElementById("threshold");
-const thresholdValue = document.getElementById("threshold-value");
-const refreshBtn = document.getElementById("refresh-btn");
-const closePanel = document.getElementById("close-panel");
-
-// Update threshold display
-thresholdInput.addEventListener("input", () => {
-    thresholdValue.textContent = thresholdInput.value;
-});
-
-// Close panel
-closePanel.addEventListener("click", () => {
-    detailPanel.classList.remove("active");
-});
-
-// Refresh map
-refreshBtn.addEventListener("click", loadMapData);
-
-// Initial load
-loadMapData();
-
-async function loadMapData() {
-    const category = categoryFilter.value;
-    const topN = topNInput.value;
-    const threshold = thresholdInput.value;
-
-    let url = `/api/map/data?top_n=${topN}&threshold=${threshold}`;
-    if (category) {
-        url += `&category=${category}`;
-    }
-
-    statsBar.textContent = "Loading...";
-
-    try {
-        const response = await fetch(url);
-        const data = await response.json();
-        currentData = data;
-        renderGraph(data);
-        updateStats(data.stats);
-    } catch (error) {
-        console.error("Error loading map data:", error);
-        statsBar.textContent = "Error loading data";
-    }
-}
-
-function updateStats(stats) {
-    statsBar.innerHTML = `
-        <span>Conversations: <strong>${stats.total_conversations}</strong></span>
-        <span>Articles: <strong>${stats.total_articles}</strong></span>
-        <span>Connections: <strong>${stats.total_links}</strong></span>
-        <span>Threshold: <strong>${stats.similarity_threshold}</strong></span>
-    `;
-}
-
-function renderGraph(data) {
-    // Clear existing
-    svg.selectAll("*").remove();
-
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-
-    // Create zoom behavior
-    const zoom = d3.zoom()
-        .scaleExtent([0.1, 4])
-        .on("zoom", (event) => {
-            g.attr("transform", event.transform);
-        });
-
-    svg.call(zoom);
-
-    // Create container group for zoom
-    const g = svg.append("g");
-
-    // Create links
-    const link = g.append("g")
-        .selectAll("line")
-        .data(data.links)
-        .join("line")
-        .attr("class", d => `link-${d.type}`)
-        .attr("stroke-width", d => d.type === "similarity" ? d.strength * 3 : 2);
-
-    // Create nodes
-    const node = g.append("g")
-        .selectAll("circle")
-        .data(data.nodes)
-        .join("circle")
-        .attr("class", d => `node node-${d.type}`)
-        .attr("r", d => d.size)
-        .on("mouseover", showTooltip)
-        .on("mouseout", hideTooltip)
-        .on("click", handleNodeClick)
-        .call(d3.drag()
-            .on("start", dragstarted)
-            .on("drag", dragged)
-            .on("end", dragended));
-
-    // Create labels for conversation nodes
-    const labels = g.append("g")
-        .selectAll("text")
-        .data(data.nodes.filter(d => d.type === "conversation"))
-        .join("text")
-        .attr("class", "node-label")
-        .attr("text-anchor", "middle")
-        .attr("dy", d => d.size + 12)
-        .text(d => d.title.length > 20 ? d.title.substring(0, 20) + "..." : d.title);
-
-    // Setup simulation
-    simulation = d3.forceSimulation(data.nodes)
-        .force("link", d3.forceLink(data.links)
-            .id(d => d.id)
-            .distance(d => d.type === "parent-child" ? 60 : 150)
-            .strength(d => d.type === "parent-child" ? 0.8 : 0.1))
-        .force("charge", d3.forceManyBody()
-            .strength(d => d.type === "conversation" ? -300 : -50))
-        .force("center", d3.forceCenter(width / 2, height / 2))
-        .force("collision", d3.forceCollide().radius(d => d.size + 5))
-        .on("tick", () => {
-            link
-                .attr("x1", d => d.source.x)
-                .attr("y1", d => d.source.y)
-                .attr("x2", d => d.target.x)
-                .attr("y2", d => d.target.y);
-
-            node
-                .attr("cx", d => d.x)
-                .attr("cy", d => d.y);
-
-            labels
-                .attr("x", d => d.x)
-                .attr("y", d => d.y);
-        });
-}
-
-function showTooltip(event, d) {
-    let content = `<strong>${d.title}</strong><br>`;
-    if (d.type === "conversation") {
-        content += `Articles: ${d.article_count}`;
-    } else {
-        content += `Category: ${d.category_name}<br>Words: ${d.word_count}`;
-    }
-
-    tooltip.innerHTML = content;
-    tooltip.style.display = "block";
-    tooltip.style.left = (event.pageX - container.offsetLeft + 10) + "px";
-    tooltip.style.top = (event.pageY - container.offsetTop - 40) + "px";
-}
-
-function hideTooltip() {
-    tooltip.style.display = "none";
-}
-
-async function handleNodeClick(event, d) {
-    hideTooltip();
-
-    if (d.type === "conversation") {
-        await loadConversationDetail(d.id);
-    } else {
-        await loadArticleDetail(d.id);
-    }
-}
-
-async function loadArticleDetail(articleId) {
-    try {
-        const response = await fetch(`/api/map/article/${articleId}`);
-        const article = await response.json();
-
-        if (article.error) {
-            panelContent.innerHTML = `<p>Error: ${article.error}</p>`;
-        } else {
-            panelContent.innerHTML = `
-                <h3>${article.title}</h3>
-                <div class="meta">
-                    <span class="tag">${article.category_name}</span>
-                    <span>${article.word_count} words</span>
-                    ${article.source_conversation ? `<br>From: ${article.source_conversation}` : ""}
+        /* Panel slide animation */
+        .panel-hidden {
+            transform: translateX(100%);
+        }
+        .panel-visible {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden h-screen flex flex-col">
+    <!-- Header -->
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#283039] px-6 py-3 bg-white dark:bg-[#111418] z-20 shadow-sm relative">
+        <div class="flex items-center gap-4">
+            <a href="/" class="text-lg font-bold text-primary">Knowledge Map</a>
+        </div>
+        <div class="hidden md:flex flex-1 max-w-[480px] px-8">
+            <label class="flex flex-col h-10 w-full">
+                <div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-slate-200 dark:border-none">
+                    <div class="text-slate-500 dark:text-[#9dabb9] flex border-none bg-slate-50 dark:bg-[#283039] items-center justify-center pl-4 rounded-l-lg">
+                        <span class="material-symbols-outlined text-[20px]">search</span>
+                    </div>
+                    <input id="search-input" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-50 dark:bg-[#283039] h-full placeholder:text-slate-400 dark:placeholder:text-[#9dabb9] px-4 pl-2 text-sm font-normal" placeholder="Search topics or chats..."/>
                 </div>
-                ${article.original_question ? `<p><strong>Question:</strong> ${article.original_question}</p>` : ""}
-                <div class="content">${formatMarkdown(article.explanation)}</div>
-                <p><a href="/article/${article.id}">View full article</a></p>
+            </label>
+        </div>
+        <div class="flex items-center justify-end gap-4">
+            <nav class="flex gap-4 text-sm">
+                <a href="/" class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Home</a>
+                <a href="/search" class="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors">Search</a>
+                <a href="/map" class="text-primary font-medium">Map</a>
+            </nav>
+            <div class="flex gap-2">
+                <button id="settings-btn" class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-[#283039] hover:bg-slate-200 dark:hover:bg-[#3d4550] text-slate-700 dark:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">settings</span>
+                </button>
+                <button id="help-btn" class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-[#283039] hover:bg-slate-200 dark:hover:bg-[#3d4550] text-slate-700 dark:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">help</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex flex-1 relative overflow-hidden">
+        <!-- Graph Canvas -->
+        <main id="graph-container" class="absolute inset-0 bg-slate-50 dark:bg-background-dark grid-bg overflow-hidden z-0">
+            <svg id="graph-svg" class="w-full h-full"></svg>
+        </main>
+
+        <!-- Overlay Controls -->
+        <div class="absolute inset-0 pointer-events-none z-20 flex flex-col justify-between p-6">
+            <!-- Legend (top-left) -->
+            <div class="pointer-events-auto self-start">
+                <div class="bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md p-4 rounded-lg shadow-lg border border-slate-200 dark:border-white/10 max-w-[200px]">
+                    <h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-3 tracking-wider">Legend</h3>
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="size-4 rounded-full bg-primary shadow-[0_0_8px_rgba(19,127,236,0.6)]"></div>
+                        <span class="text-sm font-medium">Topic Cluster</span>
+                    </div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="size-3 rounded-full border-2 border-primary bg-surface-dark"></div>
+                        <span class="text-sm text-slate-600 dark:text-slate-300">Single Chat</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-[2px] bg-[#ec1368]" style="background: linear-gradient(90deg, #ec1368 50%, transparent 50%); background-size: 6px 2px;"></div>
+                        <span class="text-sm text-slate-600 dark:text-slate-300">Related Link</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zoom Controls (bottom-center) -->
+            <div class="pointer-events-auto self-center mb-4">
+                <div class="flex items-center gap-2 bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md p-2 rounded-xl border border-slate-200 dark:border-white/10 shadow-2xl">
+                    <button id="zoom-in" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-white transition-colors" title="Zoom In">
+                        <span class="material-symbols-outlined">add</span>
+                    </button>
+                    <button id="zoom-out" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-white transition-colors" title="Zoom Out">
+                        <span class="material-symbols-outlined">remove</span>
+                    </button>
+                    <div class="w-[1px] h-6 bg-slate-300 dark:bg-white/20 mx-1"></div>
+                    <button id="zoom-fit" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-white transition-colors" title="Fit to Screen">
+                        <span class="material-symbols-outlined">center_focus_strong</span>
+                    </button>
+                    <button id="toggle-physics" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-white transition-colors" title="Pause/Resume Physics">
+                        <span class="material-symbols-outlined" id="physics-icon">pause</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Panel (right side) -->
+        <aside id="detail-panel" class="absolute right-0 top-0 h-full w-[420px] bg-white dark:bg-[#111418] border-l border-slate-200 dark:border-[#283039] shadow-2xl transform transition-transform duration-300 z-30 flex flex-col panel-hidden">
+            <div class="p-6 border-b border-slate-200 dark:border-[#283039] flex justify-between items-start">
+                <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="panel-badge" class="bg-primary/20 text-primary px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider">Conversation</span>
+                        <span id="panel-meta" class="text-slate-400 text-xs"></span>
+                    </div>
+                    <h2 id="panel-title" class="text-xl font-bold text-slate-900 dark:text-white leading-tight"></h2>
+                    <p id="panel-subtitle" class="text-slate-500 dark:text-slate-400 text-sm mt-1"></p>
+                </div>
+                <button id="close-panel" class="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="panel-content" class="flex-1 overflow-y-auto p-6 no-scrollbar">
+                <!-- Content loaded dynamically -->
+            </div>
+            <div class="p-6 border-t border-slate-200 dark:border-[#283039] bg-slate-50 dark:bg-[#161b22]">
+                <a id="panel-link" href="#" class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-colors shadow-lg shadow-primary/20">
+                    <span>Open the Conversation</span>
+                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white dark:bg-surface-dark rounded-xl shadow-2xl p-6 max-w-md w-full mx-4 border border-slate-200 dark:border-white/10">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-bold">Map Settings</h3>
+                <button id="close-settings" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Category Filter</label>
+                    <select id="category-filter" class="w-full rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#283039] px-4 py-2 text-sm">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.slug }}">{{ cat.name }} ({{ cat.count }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Top Conversations: <span id="topn-value">{{ top_n_conversations }}</span></label>
+                    <input type="range" id="top-n" min="5" max="50" value="{{ top_n_conversations }}" class="w-full accent-primary">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Similarity Threshold: <span id="threshold-value">{{ similarity_threshold }}</span></label>
+                    <input type="range" id="threshold" min="0.5" max="0.95" step="0.05" value="{{ similarity_threshold }}" class="w-full accent-primary">
+                </div>
+                <button id="apply-settings" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors mt-4">
+                    Apply & Refresh
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ============================================================
+    // Configuration & State
+    // ============================================================
+    const CONFIG = {
+        similarityThreshold: {{ similarity_threshold }},
+        topN: {{ top_n_conversations }},
+        category: '',
+        categoryColors: {
+            '01_programming': '#137fec',
+            '02_economics_politics': '#ef4444',
+            '03_investment': '#10b981',
+            '04_health': '#ec1368',
+            '05_science': '#8b5cf6',
+            '06_philosophy': '#f59e0b',
+            '07_military': '#6b7280',
+            '08_general': '#06b6d4',
+        },
+        categoryIcons: {
+            '01_programming': 'code',
+            '02_economics_politics': 'account_balance',
+            '03_investment': 'trending_up',
+            '04_health': 'favorite',
+            '05_science': 'science',
+            '06_philosophy': 'psychology',
+            '07_military': 'military_tech',
+            '08_general': 'lightbulb',
+        }
+    };
+
+    let simulation = null;
+    let currentZoom = d3.zoomIdentity;
+    let isPaused = false;
+
+    // ============================================================
+    // DOM Elements
+    // ============================================================
+    const svg = d3.select("#graph-svg");
+    const container = document.getElementById("graph-container");
+    const detailPanel = document.getElementById("detail-panel");
+    const settingsModal = document.getElementById("settings-modal");
+
+    // ============================================================
+    // Initialize
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        setupEventListeners();
+        loadMapData();
+    });
+
+    function setupEventListeners() {
+        // Settings modal
+        document.getElementById('settings-btn').addEventListener('click', () => {
+            settingsModal.classList.remove('hidden');
+            settingsModal.classList.add('flex');
+        });
+        document.getElementById('close-settings').addEventListener('click', closeSettings);
+        document.getElementById('apply-settings').addEventListener('click', applySettings);
+
+        // Panel
+        document.getElementById('close-panel').addEventListener('click', closePanel);
+
+        // Zoom controls
+        document.getElementById('zoom-in').addEventListener('click', () => zoomBy(1.3));
+        document.getElementById('zoom-out').addEventListener('click', () => zoomBy(0.7));
+        document.getElementById('zoom-fit').addEventListener('click', zoomFit);
+        document.getElementById('toggle-physics').addEventListener('click', togglePhysics);
+
+        // Settings sliders
+        document.getElementById('top-n').addEventListener('input', (e) => {
+            document.getElementById('topn-value').textContent = e.target.value;
+        });
+        document.getElementById('threshold').addEventListener('input', (e) => {
+            document.getElementById('threshold-value').textContent = e.target.value;
+        });
+
+        // Search
+        document.getElementById('search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                window.location.href = `/search?q=${encodeURIComponent(e.target.value)}`;
+            }
+        });
+    }
+
+    function closeSettings() {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+    }
+
+    function applySettings() {
+        CONFIG.topN = parseInt(document.getElementById('top-n').value);
+        CONFIG.similarityThreshold = parseFloat(document.getElementById('threshold').value);
+        CONFIG.category = document.getElementById('category-filter').value;
+        closeSettings();
+        loadMapData();
+    }
+
+    function closePanel() {
+        detailPanel.classList.remove('panel-visible');
+        detailPanel.classList.add('panel-hidden');
+    }
+
+    function showPanel() {
+        detailPanel.classList.remove('panel-hidden');
+        detailPanel.classList.add('panel-visible');
+    }
+
+    // ============================================================
+    // Data Loading
+    // ============================================================
+    async function loadMapData() {
+        let url = `/api/map/data?top_n=${CONFIG.topN}&threshold=${CONFIG.similarityThreshold}`;
+        if (CONFIG.category) {
+            url += `&category=${CONFIG.category}`;
+        }
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            renderGraph(data);
+        } catch (error) {
+            console.error("Error loading map data:", error);
+        }
+    }
+
+    // ============================================================
+    // Graph Rendering
+    // ============================================================
+    function renderGraph(data) {
+        svg.selectAll("*").remove();
+
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        // Create zoom behavior
+        const zoom = d3.zoom()
+            .scaleExtent([0.1, 4])
+            .on("zoom", (event) => {
+                currentZoom = event.transform;
+                g.attr("transform", event.transform);
+            });
+
+        svg.call(zoom);
+
+        // Container group
+        const g = svg.append("g");
+
+        // Define gradients for glow effects
+        const defs = svg.append("defs");
+
+        // Create glow filter
+        const filter = defs.append("filter")
+            .attr("id", "glow")
+            .attr("x", "-50%")
+            .attr("y", "-50%")
+            .attr("width", "200%")
+            .attr("height", "200%");
+        filter.append("feGaussianBlur")
+            .attr("stdDeviation", "3")
+            .attr("result", "coloredBlur");
+        const feMerge = filter.append("feMerge");
+        feMerge.append("feMergeNode").attr("in", "coloredBlur");
+        feMerge.append("feMergeNode").attr("in", "SourceGraphic");
+
+        // Separate links by type
+        const parentLinks = data.links.filter(d => d.type === 'parent-child');
+        const similarityLinks = data.links.filter(d => d.type === 'similarity');
+
+        // Draw similarity links first (behind)
+        const simLinkGroup = g.append("g").attr("class", "similarity-links");
+        const simLink = simLinkGroup.selectAll("line")
+            .data(similarityLinks)
+            .join("line")
+            .attr("class", "link-similarity")
+            .attr("stroke-width", d => Math.max(1, d.strength * 3));
+
+        // Draw parent-child links
+        const parentLinkGroup = g.append("g").attr("class", "parent-links");
+        const parentLink = parentLinkGroup.selectAll("line")
+            .data(parentLinks)
+            .join("line")
+            .attr("class", "link-parent");
+
+        // Create node groups
+        const conversationNodes = data.nodes.filter(d => d.type === 'conversation');
+        const articleNodes = data.nodes.filter(d => d.type === 'article');
+
+        // Draw article nodes (smaller, behind conversations)
+        const articleGroup = g.append("g").attr("class", "article-nodes");
+        const articles = articleGroup.selectAll("g")
+            .data(articleNodes)
+            .join("g")
+            .attr("class", "article-node")
+            .style("cursor", "pointer")
+            .on("click", (event, d) => showArticleDetail(d.id))
+            .call(d3.drag()
+                .on("start", dragstarted)
+                .on("drag", dragged)
+                .on("end", dragended));
+
+        articles.append("circle")
+            .attr("r", 12)
+            .attr("fill", "#1b2633")
+            .attr("stroke", d => CONFIG.categoryColors[d.category] || '#137fec')
+            .attr("stroke-width", 2);
+
+        articles.append("circle")
+            .attr("r", 4)
+            .attr("fill", d => CONFIG.categoryColors[d.category] || '#137fec')
+            .attr("opacity", 0.8);
+
+        // Article labels (hidden by default, show on hover)
+        articles.append("text")
+            .attr("class", "article-label")
+            .attr("dy", 25)
+            .attr("text-anchor", "middle")
+            .text(d => d.title.length > 25 ? d.title.substring(0, 25) + '...' : d.title)
+            .style("fill", "#9ca3af")
+            .style("font-size", "10px")
+            .style("pointer-events", "none");
+
+        // Draw conversation nodes (larger, on top)
+        const convGroup = g.append("g").attr("class", "conversation-nodes");
+        const conversations = convGroup.selectAll("g")
+            .data(conversationNodes)
+            .join("g")
+            .attr("class", "conversation-node")
+            .style("cursor", "pointer")
+            .on("click", (event, d) => showConversationDetail(d.id))
+            .call(d3.drag()
+                .on("start", dragstarted)
+                .on("drag", dragged)
+                .on("end", dragended));
+
+        // Get dominant category for conversation
+        function getConversationCategory(convId) {
+            const convArticles = articleNodes.filter(a => a.conversation_id === convId);
+            if (convArticles.length === 0) return '08_general';
+            const catCounts = {};
+            convArticles.forEach(a => {
+                catCounts[a.category] = (catCounts[a.category] || 0) + 1;
+            });
+            return Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0][0];
+        }
+
+        conversations.each(function(d) {
+            const cat = getConversationCategory(d.id);
+            d.dominantCategory = cat;
+        });
+
+        // Main circle with glow
+        conversations.append("circle")
+            .attr("r", d => Math.min(50, 25 + d.article_count * 2))
+            .attr("fill", d => CONFIG.categoryColors[d.dominantCategory] || '#137fec')
+            .attr("filter", "url(#glow)")
+            .style("box-shadow", d => `0 0 30px ${CONFIG.categoryColors[d.dominantCategory]}80`);
+
+        // Ring around conversation
+        conversations.append("circle")
+            .attr("r", d => Math.min(50, 25 + d.article_count * 2) + 4)
+            .attr("fill", "none")
+            .attr("stroke", d => CONFIG.categoryColors[d.dominantCategory] || '#137fec')
+            .attr("stroke-width", 3)
+            .attr("stroke-opacity", 0.3);
+
+        // Icon inside conversation
+        conversations.append("text")
+            .attr("class", "material-symbols-outlined")
+            .attr("text-anchor", "middle")
+            .attr("dominant-baseline", "central")
+            .attr("fill", "white")
+            .attr("font-size", d => Math.min(32, 18 + d.article_count))
+            .text(d => CONFIG.categoryIcons[d.dominantCategory] || 'folder');
+
+        // Conversation label
+        conversations.append("text")
+            .attr("class", "node-label")
+            .attr("dy", d => Math.min(50, 25 + d.article_count * 2) + 20)
+            .text(d => d.title.length > 20 ? d.title.substring(0, 20) + '...' : d.title);
+
+        // Badge showing article count
+        conversations.append("circle")
+            .attr("cx", d => Math.min(50, 25 + d.article_count * 2) * 0.7)
+            .attr("cy", d => -Math.min(50, 25 + d.article_count * 2) * 0.7)
+            .attr("r", 12)
+            .attr("fill", "#1b2633")
+            .attr("stroke", d => CONFIG.categoryColors[d.dominantCategory] || '#137fec')
+            .attr("stroke-width", 2);
+
+        conversations.append("text")
+            .attr("x", d => Math.min(50, 25 + d.article_count * 2) * 0.7)
+            .attr("y", d => -Math.min(50, 25 + d.article_count * 2) * 0.7)
+            .attr("text-anchor", "middle")
+            .attr("dominant-baseline", "central")
+            .attr("fill", "white")
+            .attr("font-size", "10px")
+            .attr("font-weight", "bold")
+            .text(d => d.article_count);
+
+        // Setup simulation
+        simulation = d3.forceSimulation(data.nodes)
+            .force("link", d3.forceLink(data.links)
+                .id(d => d.id)
+                .distance(d => {
+                    if (d.type === 'parent-child') return 80;
+                    return 200 - d.strength * 100; // Closer if more similar
+                })
+                .strength(d => d.type === 'parent-child' ? 0.8 : 0.2))
+            .force("charge", d3.forceManyBody()
+                .strength(d => d.type === 'conversation' ? -400 : -30))
+            .force("center", d3.forceCenter(width / 2, height / 2))
+            .force("collision", d3.forceCollide()
+                .radius(d => d.type === 'conversation' ? 70 : 20))
+            .on("tick", () => {
+                parentLink
+                    .attr("x1", d => d.source.x)
+                    .attr("y1", d => d.source.y)
+                    .attr("x2", d => d.target.x)
+                    .attr("y2", d => d.target.y);
+
+                simLink
+                    .attr("x1", d => d.source.x)
+                    .attr("y1", d => d.source.y)
+                    .attr("x2", d => d.target.x)
+                    .attr("y2", d => d.target.y);
+
+                conversations.attr("transform", d => `translate(${d.x}, ${d.y})`);
+                articles.attr("transform", d => `translate(${d.x}, ${d.y})`);
+            });
+
+        // Initial zoom to fit
+        setTimeout(() => zoomFit(), 500);
+    }
+
+    // ============================================================
+    // Zoom Controls
+    // ============================================================
+    function zoomBy(factor) {
+        svg.transition().duration(300).call(
+            d3.zoom().scaleExtent([0.1, 4]).on("zoom", (event) => {
+                currentZoom = event.transform;
+                svg.select("g").attr("transform", event.transform);
+            }).scaleTo, currentZoom.k * factor
+        );
+    }
+
+    function zoomFit() {
+        const bounds = svg.select("g").node().getBBox();
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        const dx = bounds.width;
+        const dy = bounds.height;
+        const x = bounds.x + bounds.width / 2;
+        const y = bounds.y + bounds.height / 2;
+        const scale = 0.8 / Math.max(dx / width, dy / height);
+        const translate = [width / 2 - scale * x, height / 2 - scale * y];
+
+        svg.transition().duration(500).call(
+            d3.zoom().scaleExtent([0.1, 4]).on("zoom", (event) => {
+                currentZoom = event.transform;
+                svg.select("g").attr("transform", event.transform);
+            }).transform,
+            d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale)
+        );
+    }
+
+    function togglePhysics() {
+        isPaused = !isPaused;
+        const icon = document.getElementById('physics-icon');
+        if (isPaused) {
+            simulation.stop();
+            icon.textContent = 'play_arrow';
+        } else {
+            simulation.restart();
+            icon.textContent = 'pause';
+        }
+    }
+
+    // ============================================================
+    // Drag Functions
+    // ============================================================
+    function dragstarted(event) {
+        if (!event.active) simulation.alphaTarget(0.3).restart();
+        event.subject.fx = event.subject.x;
+        event.subject.fy = event.subject.y;
+    }
+
+    function dragged(event) {
+        event.subject.fx = event.x;
+        event.subject.fy = event.y;
+    }
+
+    function dragended(event) {
+        if (!event.active) simulation.alphaTarget(0);
+        event.subject.fx = null;
+        event.subject.fy = null;
+    }
+
+    // ============================================================
+    // Detail Panel
+    // ============================================================
+    async function showArticleDetail(articleId) {
+        try {
+            const response = await fetch(`/api/map/article/${articleId}`);
+            const article = await response.json();
+
+            if (article.error) {
+                console.error(article.error);
+                return;
+            }
+
+            document.getElementById('panel-badge').textContent = 'Article';
+            document.getElementById('panel-badge').className = 'bg-secondary/20 text-secondary px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider';
+            document.getElementById('panel-meta').textContent = `${article.word_count} words`;
+            document.getElementById('panel-title').textContent = article.title;
+            document.getElementById('panel-subtitle').textContent = `From "${article.source_conversation || 'Unknown'}" conversation`;
+
+            const content = `
+                <div class="space-y-6">
+                    ${article.original_question ? `
+                    <div class="flex gap-4">
+                        <div class="size-8 rounded-full bg-purple-600 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">Q</div>
+                        <div class="flex-1 space-y-2">
+                            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Question</p>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">${escapeHtml(article.original_question)}</p>
+                        </div>
+                    </div>
+                    ` : ''}
+                    <div class="flex gap-4">
+                        <div class="size-8 rounded-full bg-green-500 flex-shrink-0 flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-[16px]">smart_toy</span>
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Answer</p>
+                            <div class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed prose prose-sm dark:prose-invert max-w-none">
+                                ${formatContent(article.explanation)}
+                            </div>
+                        </div>
+                    </div>
+                </div>
             `;
+
+            document.getElementById('panel-content').innerHTML = content;
+            document.getElementById('panel-link').href = `/article/${articleId}`;
+            document.getElementById('panel-link').innerHTML = `
+                <span>View Full Article</span>
+                <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            `;
+
+            showPanel();
+        } catch (error) {
+            console.error("Error loading article:", error);
         }
-
-        detailPanel.classList.add("active");
-    } catch (error) {
-        console.error("Error loading article:", error);
     }
-}
 
-async function loadConversationDetail(conversationId) {
-    try {
-        const response = await fetch(`/api/map/conversation/${conversationId}`);
-        const conv = await response.json();
+    async function showConversationDetail(conversationId) {
+        try {
+            const response = await fetch(`/api/map/conversation/${conversationId}`);
+            const conv = await response.json();
 
-        if (conv.error) {
-            panelContent.innerHTML = `<p>Error: ${conv.error}</p>`;
-        } else {
-            let articlesHtml = conv.articles.map(a => `
-                <li>
-                    <a href="#" onclick="loadArticleDetail('${a.id}'); return false;">
-                        ${a.title.length > 60 ? a.title.substring(0, 60) + "..." : a.title}
-                    </a>
-                    <span class="tag">${a.category_name}</span>
-                </li>
-            `).join("");
+            if (conv.error) {
+                console.error(conv.error);
+                return;
+            }
 
-            panelContent.innerHTML = `
-                <h3>${conv.title}</h3>
-                <div class="meta">
-                    Conversation with ${conv.article_count} articles
+            document.getElementById('panel-badge').textContent = 'Conversation';
+            document.getElementById('panel-badge').className = 'bg-primary/20 text-primary px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider';
+            document.getElementById('panel-meta').textContent = `${conv.article_count} articles`;
+            document.getElementById('panel-title').textContent = conv.title;
+            document.getElementById('panel-subtitle').textContent = 'Topic cluster with multiple chats';
+
+            const articlesHtml = conv.articles.map(a => `
+                <div class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer transition-colors" onclick="showArticleDetail('${a.id}')">
+                    <div class="size-8 rounded-full bg-slate-200 dark:bg-surface-dark border-2 border-primary flex-shrink-0 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-[14px]">chat_bubble</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-slate-800 dark:text-white truncate">${escapeHtml(a.title)}</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${a.category_name} • ${a.word_count} words</p>
+                    </div>
                 </div>
-                <h4>Articles in this conversation:</h4>
-                <ul class="article-list">
+            `).join('');
+
+            document.getElementById('panel-content').innerHTML = `
+                <div class="space-y-2">
+                    <h4 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Articles in this conversation</h4>
                     ${articlesHtml}
-                </ul>
+                </div>
             `;
+
+            document.getElementById('panel-link').href = '#';
+            document.getElementById('panel-link').innerHTML = `
+                <span>Browse All Articles</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            `;
+
+            showPanel();
+        } catch (error) {
+            console.error("Error loading conversation:", error);
         }
-
-        detailPanel.classList.add("active");
-    } catch (error) {
-        console.error("Error loading conversation:", error);
     }
-}
 
-function formatMarkdown(text) {
-    if (!text) return "";
-    // Simple markdown-like formatting
-    return text
-        .replace(/\n\n/g, "</p><p>")
-        .replace(/\n/g, "<br>")
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>")
-        .replace(/`(.+?)`/g, "<code>$1</code>");
-}
+    // ============================================================
+    // Utilities
+    // ============================================================
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
 
-// Drag functions
-function dragstarted(event) {
-    if (!event.active) simulation.alphaTarget(0.3).restart();
-    event.subject.fx = event.subject.x;
-    event.subject.fy = event.subject.y;
-}
+    function formatContent(text) {
+        if (!text) return '';
+        // Basic markdown-like formatting
+        return text
+            .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre class="bg-slate-100 dark:bg-[#1e2732] p-3 rounded-md font-mono text-xs overflow-x-auto border border-slate-200 dark:border-white/5 my-2"><code>$2</code></pre>')
+            .replace(/`([^`]+)`/g, '<code class="bg-slate-100 dark:bg-[#1e2732] px-1 rounded text-xs">$1</code>')
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\n\n/g, '</p><p class="mt-2">')
+            .replace(/\n/g, '<br>');
+    }
 
-function dragged(event) {
-    event.subject.fx = event.x;
-    event.subject.fy = event.y;
-}
-
-function dragended(event) {
-    if (!event.active) simulation.alphaTarget(0);
-    event.subject.fx = null;
-    event.subject.fy = null;
-}
-
-// Make loadArticleDetail available globally for onclick
-window.loadArticleDetail = loadArticleDetail;
-</script>
-{% endblock %}
+    // Make functions globally available
+    window.showArticleDetail = showArticleDetail;
+    window.showConversationDetail = showConversationDetail;
+    </script>
+</body>
+</html>

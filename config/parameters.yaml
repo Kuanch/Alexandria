@@ -4,7 +4,8 @@
 # Bubble Map Configuration
 bubble_map:
   # Minimum similarity threshold for showing connections between articles
-  similarity_threshold: 0.7
+  # Higher = fewer lines (0.7 = many lines, 0.75 = moderate, 0.85 = few cross-conv links)
+  similarity_threshold: 0.75
 
   # Maximum number of conversations to show in the initial map view
   top_n_conversations: 20

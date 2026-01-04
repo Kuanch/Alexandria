@@ -129,10 +129,16 @@ async def get_map_data(
                 "strength": 1.0,
             })
 
-    # Get similarity-based connections between articles from different conversations
+    # Build article_id -> conversation_id mapping
+    article_to_conv = {}
+    for conv in sorted_convs:
+        for article in conv["articles"]:
+            article_to_conv[article["id"]] = conv["id"]
+
+    # Get similarity-based connections between articles from DIFFERENT conversations only
     if len(article_ids) > 1:
         similarity_links = _get_similarity_links(
-            article_ids, threshold, settings.max_connections_per_article
+            article_ids, article_to_conv, threshold, settings.max_connections_per_article
         )
         links.extend(similarity_links)
 
@@ -150,10 +156,11 @@ async def get_map_data(
 
 def _get_similarity_links(
     article_ids: List[str],
+    article_to_conv: dict,
     threshold: float,
     max_per_article: int
 ) -> List[dict]:
-    """Get similarity-based links between articles."""
+    """Get similarity-based links between articles from DIFFERENT conversations."""
     links = []
     seen_pairs = set()
 
@@ -171,6 +178,12 @@ def _get_similarity_links(
             for row in rows:
                 target_id = row["target_id"]
                 if target_id not in article_ids:
+                    continue
+
+                # Skip if both articles are from the same conversation
+                source_conv = article_to_conv.get(article_id)
+                target_conv = article_to_conv.get(target_id)
+                if source_conv and target_conv and source_conv == target_conv:
                     continue
 
                 # Avoid duplicate links (A->B and B->A)
