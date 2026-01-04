@@ -5,7 +5,7 @@ from fastapi import APIRouter, Request, Query
 from fastapi.responses import HTMLResponse
 
 from ..config import settings
-from ..models.search import SearchResponse, SearchResult
+from ..models.search import SearchResponse, SearchResult, GroupedSearchResponse, ConversationResult
 from ..services.database import Database
 from ..services.keyword_search import KeywordSearchService
 
@@ -114,6 +114,93 @@ async def search_api(
         results=[SearchResult(**r) for r in results],
         took_ms=round(took_ms, 2),
     )
+
+
+@router.get("/api/search/grouped")
+async def search_grouped_api(
+    q: str = Query(..., min_length=1, description="Search query"),
+    mode: str = Query("hybrid", description="Search mode"),
+    categories: Optional[str] = Query(None),
+    date_from: Optional[str] = Query(None, description="Filter from date (YYYY-MM-DD)"),
+    date_to: Optional[str] = Query(None, description="Filter to date (YYYY-MM-DD)"),
+    limit: int = Query(100, ge=1, le=500, description="Max articles to search"),
+) -> GroupedSearchResponse:
+    """API endpoint for search with results grouped by conversation."""
+    start_time = time.time()
+
+    category_list = categories.split(",") if categories else None
+
+    # Get more results to ensure good conversation coverage
+    if mode == "keyword":
+        results = _keyword_search(q, category_list, limit, 0, date_from, date_to)
+    elif mode == "semantic":
+        results = _semantic_search(q, category_list, limit, date_from, date_to)
+    else:  # hybrid
+        results = _hybrid_search(q, category_list, limit, 0, date_from, date_to)
+
+    # Group by conversation
+    conversations = _group_by_conversation(results)
+
+    took_ms = (time.time() - start_time) * 1000
+
+    return GroupedSearchResponse(
+        query=q,
+        mode=mode,
+        total_conversations=len(conversations),
+        total_articles=len(results),
+        conversations=[ConversationResult(**c) for c in conversations],
+        took_ms=round(took_ms, 2),
+    )
+
+
+def _group_by_conversation(results: List[dict]) -> List[dict]:
+    """Group search results by conversation."""
+    grouped = {}
+
+    for r in results:
+        conv_id = r.get("conversation_id") or r["id"]  # Use article ID if no conversation
+
+        if conv_id not in grouped:
+            grouped[conv_id] = {
+                "conversation_id": conv_id,
+                "title": r.get("source_conversation") or r.get("title", "Untitled"),
+                "articles": [],
+                "best_score": 0,
+                "categories": set(),
+                "dates": [],
+            }
+
+        grouped[conv_id]["articles"].append(r)
+        grouped[conv_id]["best_score"] = max(grouped[conv_id]["best_score"], r.get("score", 0))
+        grouped[conv_id]["categories"].add(r.get("category", ""))
+        if r.get("created_date"):
+            grouped[conv_id]["dates"].append(r["created_date"])
+
+    # Format for output
+    result = []
+    for conv_id, data in grouped.items():
+        # Calculate date range
+        date_range = None
+        if data["dates"]:
+            dates = sorted(data["dates"])
+            if dates[0] == dates[-1]:
+                date_range = dates[0]
+            else:
+                date_range = f"{dates[0]} to {dates[-1]}"
+
+        result.append({
+            "conversation_id": conv_id,
+            "title": data["title"],
+            "article_count": len(data["articles"]),
+            "articles": data["articles"],
+            "best_score": data["best_score"],
+            "categories": list(data["categories"]),
+            "date_range": date_range,
+        })
+
+    # Sort by best score descending
+    result.sort(key=lambda x: x["best_score"], reverse=True)
+    return result
 
 
 def _keyword_search(
@@ -250,6 +337,10 @@ def _format_result(article: dict, match_type: str) -> dict:
         "score": article.get("score", 0),
         "match_type": match_type,
         "created_date": article.get("created_date"),
+        "conversation_id": article.get("conversation_id"),
+        "source_conversation": article.get("source_conversation"),
+        "original_question": article.get("original_question"),
+        "explanation": article.get("explanation"),
     }
 
 

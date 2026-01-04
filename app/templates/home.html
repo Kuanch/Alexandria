@@ -40,6 +40,18 @@
         ::-webkit-scrollbar-thumb:hover { background: #3b4652; }
         .loading { opacity: 0.5; pointer-events: none; }
         .highlight { color: white; font-weight: 600; }
+        .conversation-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .conversation-body.expanded {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .conversation-card.expanded {
+            border-color: rgba(19, 127, 236, 0.5);
+        }
     </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-white overflow-x-hidden">
@@ -140,14 +152,6 @@
             <div id="loading" class="hidden flex justify-center py-8">
                 <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
             </div>
-
-            <!-- Load More -->
-            <div id="load-more-container" class="hidden flex justify-center mt-10 mb-10">
-                <button id="load-more-btn" class="flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-surface-dark text-white font-medium hover:bg-[#323b46] transition-colors w-full sm:w-auto">
-                    <span>Load more results</span>
-                    <span class="material-symbols-outlined text-sm">expand_more</span>
-                </button>
-            </div>
         </div>
     </div>
 </div>
@@ -155,14 +159,14 @@
 <script>
 // Category color mapping
 const categoryColors = {
-    '01_programming': { bg: 'bg-blue-500/10', text: 'text-blue-400' },
-    '02_economics_politics': { bg: 'bg-yellow-500/10', text: 'text-yellow-400' },
-    '03_investment': { bg: 'bg-green-500/10', text: 'text-green-400' },
-    '04_health': { bg: 'bg-red-500/10', text: 'text-red-400' },
-    '05_science': { bg: 'bg-purple-500/10', text: 'text-purple-400' },
-    '06_philosophy': { bg: 'bg-pink-500/10', text: 'text-pink-400' },
-    '07_military': { bg: 'bg-orange-500/10', text: 'text-orange-400' },
-    '08_general': { bg: 'bg-gray-500/10', text: 'text-gray-400' },
+    '01_programming': { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
+    '02_economics_politics': { bg: 'bg-yellow-500/10', text: 'text-yellow-400', border: 'border-yellow-500/30' },
+    '03_investment': { bg: 'bg-green-500/10', text: 'text-green-400', border: 'border-green-500/30' },
+    '04_health': { bg: 'bg-red-500/10', text: 'text-red-400', border: 'border-red-500/30' },
+    '05_science': { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/30' },
+    '06_philosophy': { bg: 'bg-pink-500/10', text: 'text-pink-400', border: 'border-pink-500/30' },
+    '07_military': { bg: 'bg-orange-500/10', text: 'text-orange-400', border: 'border-orange-500/30' },
+    '08_general': { bg: 'bg-gray-500/10', text: 'text-gray-400', border: 'border-gray-500/30' },
 };
 
 // State
@@ -170,9 +174,7 @@ let currentQuery = '';
 let currentCategory = '';
 let currentDateFrom = '';
 let currentDateTo = '';
-let currentOffset = 0;
-const perPage = 20;
-let totalResults = 0;
+let expandedConversations = new Set();
 
 // DOM Elements
 const searchForm = document.getElementById('search-form');
@@ -181,8 +183,6 @@ const resultsContainer = document.getElementById('results-container');
 const resultsCount = document.getElementById('results-count');
 const searchTime = document.getElementById('search-time');
 const loading = document.getElementById('loading');
-const loadMoreContainer = document.getElementById('load-more-container');
-const loadMoreBtn = document.getElementById('load-more-btn');
 const categoryChips = document.querySelectorAll('.category-chip');
 const statsBadge = document.getElementById('stats-badge');
 const dateFromInput = document.getElementById('date-from');
@@ -200,29 +200,24 @@ async function loadStats() {
     }
 }
 
-// Search function
-async function search(append = false) {
+// Search function - now uses grouped API
+async function search() {
     if (!currentQuery.trim()) {
         resultsContainer.innerHTML = '';
         resultsCount.textContent = 'Enter a search query to begin';
         searchTime.textContent = '';
-        loadMoreContainer.classList.add('hidden');
         return;
     }
 
-    if (!append) {
-        currentOffset = 0;
-        resultsContainer.innerHTML = '';
-    }
-
+    resultsContainer.innerHTML = '';
+    expandedConversations.clear();
     loading.classList.remove('hidden');
 
     try {
         const params = new URLSearchParams({
             q: currentQuery,
             mode: 'hybrid',
-            limit: perPage,
-            offset: currentOffset,
+            limit: 100,  // Get more results for better grouping
         });
 
         if (currentCategory) {
@@ -235,29 +230,17 @@ async function search(append = false) {
             params.append('date_to', currentDateTo);
         }
 
-        const response = await fetch(`/api/search?${params}`);
+        const response = await fetch(`/api/search/grouped?${params}`);
         const data = await response.json();
 
-        totalResults = data.total;
-
         // Update results count
-        resultsCount.textContent = `${totalResults.toLocaleString()} results found`;
+        resultsCount.textContent = `${data.total_conversations} conversations (${data.total_articles} articles)`;
         searchTime.textContent = `${data.took_ms.toFixed(0)}ms`;
 
-        // Render results
-        data.results.forEach(result => {
-            resultsContainer.appendChild(createResultCard(result));
+        // Render conversation cards
+        data.conversations.forEach(conv => {
+            resultsContainer.appendChild(createConversationCard(conv));
         });
-
-        // Update offset
-        currentOffset += data.results.length;
-
-        // Show/hide load more button
-        if (currentOffset < totalResults) {
-            loadMoreContainer.classList.remove('hidden');
-        } else {
-            loadMoreContainer.classList.add('hidden');
-        }
 
     } catch (e) {
         console.error('Search failed:', e);
@@ -267,50 +250,126 @@ async function search(append = false) {
     }
 }
 
-// Create result card
-function createResultCard(result) {
-    const colors = categoryColors[result.category] || { bg: 'bg-gray-500/10', text: 'text-gray-400' };
+// Create conversation card
+function createConversationCard(conv) {
+    const isExpanded = expandedConversations.has(conv.conversation_id);
+    const mainCategory = conv.categories[0] || '08_general';
+    const colors = categoryColors[mainCategory] || categoryColors['08_general'];
 
     const card = document.createElement('div');
-    card.className = 'group flex flex-col p-5 rounded-xl bg-surface-dark border border-transparent hover:border-primary/30 transition-all cursor-pointer hover:shadow-lg hover:shadow-black/20 gap-3';
-    card.onclick = () => window.location.href = `/article/${result.id}`;
+    card.className = `conversation-card flex flex-col rounded-xl bg-surface-dark border border-transparent hover:border-primary/30 transition-all ${isExpanded ? 'expanded' : ''}`;
+    card.dataset.convId = conv.conversation_id;
 
-    // Match type indicator
-    const matchIcon = result.match_type === 'both' ? 'auto_awesome' :
-                      result.match_type === 'semantic' ? 'psychology' : 'text_fields';
+    // Build category badges
+    const categoryBadges = conv.categories.map(cat => {
+        const c = categoryColors[cat] || categoryColors['08_general'];
+        const catName = getCategoryName(cat);
+        return `<span class="${c.bg} ${c.text} px-2 py-0.5 rounded text-xs">${catName}</span>`;
+    }).join('');
 
-    const dateDisplay = result.created_date ? `<span>•</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span>${result.created_date}</span>` : '';
-
-    card.innerHTML = `
-        <div class="flex justify-between items-start">
-            <div class="flex flex-col gap-1 flex-1 min-w-0">
-                <h3 class="text-white text-lg font-bold group-hover:text-primary transition-colors truncate">${escapeHtml(result.title)}</h3>
-                <div class="flex items-center gap-2 text-xs font-medium text-text-secondary uppercase tracking-wider flex-wrap">
-                    <span class="${colors.bg} ${colors.text} px-2 py-0.5 rounded">${escapeHtml(result.category_name)}</span>
-                    ${dateDisplay}
-                    <span>•</span>
-                    <span class="flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[14px]">${matchIcon}</span>
-                        ${result.match_type}
-                    </span>
-                    <span>•</span>
-                    <span>Score: ${result.score.toFixed(2)}</span>
+    // Build articles HTML
+    const articlesHtml = conv.articles.map((article, index) => {
+        const isLast = index === conv.articles.length - 1;
+        return `
+            <div class="article-item p-4 ${!isLast ? 'border-b border-[#1e2530]' : ''}">
+                ${article.original_question ? `
+                <div class="flex gap-3 mb-3">
+                    <div class="size-7 rounded-full bg-purple-600 flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">Q</div>
+                    <div class="flex-1">
+                        <p class="text-white text-sm leading-relaxed">${escapeHtml(article.original_question)}</p>
+                    </div>
+                </div>
+                ` : ''}
+                <div class="flex gap-3">
+                    <div class="size-7 rounded-full bg-green-600 flex-shrink-0 flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-white mb-1">${escapeHtml(article.title)}</p>
+                        <p class="text-text-secondary text-sm leading-relaxed line-clamp-4">${escapeHtml(article.snippet || (article.explanation ? article.explanation.substring(0, 300) + '...' : ''))}</p>
+                        <a href="/article/${article.id}" class="text-primary text-xs mt-2 inline-flex items-center gap-1 hover:underline" onclick="event.stopPropagation()">
+                            View full article
+                            <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+                        </a>
+                    </div>
                 </div>
             </div>
-            <button class="text-text-secondary group-hover:text-primary transition-colors bg-[#111418] rounded-full p-2 flex items-center justify-center flex-shrink-0 ml-2">
-                <span class="material-symbols-outlined">arrow_outward</span>
-            </button>
+        `;
+    }).join('');
+
+    card.innerHTML = `
+        <div class="conversation-header p-5 cursor-pointer" onclick="toggleConversation('${conv.conversation_id}')">
+            <div class="flex justify-between items-start">
+                <div class="flex flex-col gap-2 flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-[20px]">forum</span>
+                        <h3 class="text-white text-lg font-bold truncate">${escapeHtml(conv.title)}</h3>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-text-secondary flex-wrap">
+                        ${categoryBadges}
+                        <span>•</span>
+                        <span>${conv.article_count} article${conv.article_count > 1 ? 's' : ''}</span>
+                        ${conv.date_range ? `<span>•</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">calendar_today</span>${conv.date_range}</span>` : ''}
+                        <span>•</span>
+                        <span>Score: ${conv.best_score.toFixed(2)}</span>
+                    </div>
+                </div>
+                <button class="text-text-secondary hover:text-white transition-colors bg-[#111418] rounded-full p-2 flex items-center justify-center flex-shrink-0 ml-2 expand-btn">
+                    <span class="material-symbols-outlined transition-transform ${isExpanded ? 'rotate-180' : ''}">expand_more</span>
+                </button>
+            </div>
         </div>
-        <p class="text-[#9dabb9] text-sm leading-relaxed line-clamp-2">
-            ${escapeHtml(result.snippet)}
-        </p>
+        <div class="conversation-body ${isExpanded ? 'expanded' : ''}" style="${isExpanded ? 'max-height: 500px;' : ''}">
+            <div class="border-t border-[#1e2530]">
+                ${articlesHtml}
+            </div>
+        </div>
     `;
 
     return card;
 }
 
+// Toggle conversation expand/collapse
+function toggleConversation(convId) {
+    const card = document.querySelector(`[data-conv-id="${convId}"]`);
+    if (!card) return;
+
+    const body = card.querySelector('.conversation-body');
+    const icon = card.querySelector('.expand-btn .material-symbols-outlined');
+
+    if (expandedConversations.has(convId)) {
+        expandedConversations.delete(convId);
+        body.classList.remove('expanded');
+        body.style.maxHeight = '0';
+        icon.classList.remove('rotate-180');
+        card.classList.remove('expanded');
+    } else {
+        expandedConversations.add(convId);
+        body.classList.add('expanded');
+        body.style.maxHeight = '500px';
+        icon.classList.add('rotate-180');
+        card.classList.add('expanded');
+    }
+}
+
+// Get category display name
+function getCategoryName(slug) {
+    const names = {
+        '01_programming': 'Programming',
+        '02_economics_politics': 'Economics',
+        '03_investment': 'Investment',
+        '04_health': 'Health',
+        '05_science': 'Science',
+        '06_philosophy': 'Philosophy',
+        '07_military': 'Military',
+        '08_general': 'General',
+    };
+    return names[slug] || slug;
+}
+
 // Escape HTML
 function escapeHtml(text) {
+    if (!text) return '';
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
@@ -350,11 +409,6 @@ categoryChips.forEach(chip => {
             search();
         }
     });
-});
-
-// Load more
-loadMoreBtn.addEventListener('click', () => {
-    search(true);
 });
 
 // Date filter changes

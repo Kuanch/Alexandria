@@ -30,6 +30,33 @@ class SearchResult(BaseModel):
         ..., description="How this result was matched"
     )
     created_date: Optional[str] = Field(None, description="Article creation date (YYYY-MM-DD)")
+    conversation_id: Optional[str] = Field(None, description="Parent conversation ID")
+    source_conversation: Optional[str] = Field(None, description="Source conversation title")
+    original_question: Optional[str] = Field(None, description="Original question asked")
+    explanation: Optional[str] = Field(None, description="Full explanation content")
+
+
+class ConversationResult(BaseModel):
+    """A conversation containing multiple articles."""
+
+    conversation_id: str
+    title: str = Field(..., description="Conversation title")
+    article_count: int = Field(..., description="Number of articles in conversation")
+    articles: List[SearchResult] = Field(..., description="Articles in this conversation")
+    best_score: float = Field(..., description="Highest matching score among articles")
+    categories: List[str] = Field(default_factory=list, description="Unique categories")
+    date_range: Optional[str] = Field(None, description="Date range of articles")
+
+
+class GroupedSearchResponse(BaseModel):
+    """Search response with results grouped by conversation."""
+
+    query: str
+    mode: str
+    total_conversations: int = Field(..., description="Total matching conversations")
+    total_articles: int = Field(..., description="Total matching articles")
+    conversations: List[ConversationResult]
+    took_ms: float = Field(..., description="Search duration in milliseconds")
 
 
 class SearchResponse(BaseModel):
